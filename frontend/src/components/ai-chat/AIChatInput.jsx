@@ -67,14 +67,14 @@ const AIChatInput = forwardRef(function AIChatInput({ onSend, disabled }, ref) {
       }}
     >
       <label className="sr-only" htmlFor="ts-ai-input">
-        Ask TechnoSpirit AI a question
+        Ask BITS AI a question
       </label>
       <textarea
         id="ts-ai-input"
         ref={textarea}
         rows={1}
         className="ts-ai-input ts-body text-[0.9rem]"
-        placeholder="Ask TechnoSpirit..."
+        placeholder="Ask BITS..."
         value={value}
         maxLength={MAX_CHARS}
         onChange={(event) => {

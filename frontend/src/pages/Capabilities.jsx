@@ -2,9 +2,9 @@ import { lazy, Suspense } from "react";
 import usePageMeta from "@/hooks/usePageMeta";
 import { siteGraph, webPage, breadcrumbList } from "@/lib/structuredData";
 
-const NAME = "Capabilities — TechnoSpirit";
+const NAME = "Capabilities — BITS";
 const DESCRIPTION =
-  "Human intent and machine precision, meeting at a point. A scroll-controlled study of what TechnoSpirit builds and the engineering under the surface.";
+  "Human intent and machine precision, meeting at a point. A scroll-controlled study of what BITS builds and the engineering under the surface.";
 
 const JSON_LD = [
   ...siteGraph,

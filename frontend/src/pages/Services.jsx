@@ -137,7 +137,7 @@ const GROUPS = [
   },
 ];
 
-const NAME = "Services — TechnoSpirit";
+const NAME = "Services — BITS";
 const DESCRIPTION =
   "Web development, custom web solutions, AI automation, voice agents, chatbots, social media, Meta Ads and content creation.";
 

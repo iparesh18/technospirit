@@ -8,7 +8,7 @@ import AppError from "./utils/AppError.js";
 import errorHandler, { notFound } from "./middleware/errorHandler.js";
 
 /**
- * TechnoSpirit API — application wiring.
+ * BITS API — application wiring.
  */
 export default function createApp() {
   const app = express();

@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 /**
  * Statement type that resolves word by word as the section crosses the
  * viewport. Opacity only — no transform — so it stays cheap and never shifts
- * layout. Words tagged in `accent` are held in signal red.
+ * layout. Words tagged in `accent` are marked with the yellow highlighter.
  */
 export default function ScrubWords({
   text,
@@ -51,7 +51,7 @@ export default function ScrubWords({
             data-word
             className={cn(
               "inline-block",
-              accentSet.has(clean) ? "text-signal" : undefined,
+              accentSet.has(clean) ? "ts-highlight" : undefined,
             )}
           >
             {word}

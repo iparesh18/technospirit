@@ -1,5 +1,5 @@
 # https://technospirit.tech/robots.txt
-# TechnoSpirit — public marketing site is fully crawlable.
+# BITS — public marketing site is fully crawlable.
 # Rules below are derived from the actual route table in src/App.jsx
 # and the API mount in backend/app.js (app.use("/api", routes)).
 

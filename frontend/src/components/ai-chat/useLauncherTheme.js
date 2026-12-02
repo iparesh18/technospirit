@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 import { ScrollTrigger } from "@/lib/gsap";
 
 /**
- * Whether the launcher is sitting on a RED surface — "red" or "normal".
+ * Whether the launcher is sitting on a navy closing-band surface — "red" or "normal".
  *
- * This is the whole question now. The circular text is TechnoSpirit red
+ * This is the whole question now. The circular text is BITS red
  * everywhere: on white, on black, on grey, on any ordinary section. The one
  * place red-on-red would disappear is the site's single full-bleed red moment
  * (<FinalCta> on Home, `bg-signal`), and there — and only there — the text
@@ -58,7 +58,9 @@ const THROTTLE_MS = 60;
  * and the warm off-whites used around the site.
  */
 function isRed(r, g, b) {
-  return r > 110 && r - Math.max(g, b) > 60;
+  // The surface that needs the inverted ring is now the navy FinalCta band
+  // (#173b63). The "red" key is kept so the launcher CSS stays stable.
+  return r < 45 && g > 40 && g < 85 && b > 80 && b < 125;
 }
 
 /** Parses a computed colour. Returns null for anything not rgb()/rgba(). */

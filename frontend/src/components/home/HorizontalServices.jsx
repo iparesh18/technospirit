@@ -282,7 +282,7 @@ export default function HorizontalServices() {
     <section
       ref={root}
       id="services"
-      aria-label="What TechnoSpirit builds"
+      aria-label="What BITS builds"
       data-zone="ink"
       className="relative"
     >

@@ -25,7 +25,7 @@
  *
  * ACCESSIBILITY
  * `alt=""` is deliberate. The button around this already carries
- * aria-label="Open TechnoSpirit customer support"; describing the mark again
+ * aria-label="Open BITS customer support"; describing the mark again
  * would announce the same control twice.
  */
 

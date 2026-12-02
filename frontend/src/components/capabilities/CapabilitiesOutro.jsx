@@ -21,7 +21,7 @@ export default function CapabilitiesOutro() {
         <div className="flex items-baseline justify-between gap-4 border-b border-ink pb-4">
           <SystemLabel className="text-ink">CAPABILITIES / END</SystemLabel>
           <SystemLabel className="hidden text-ash sm:inline-flex">
-            TECHNOSPIRIT / GLOBAL
+            BITS / GLOBAL
           </SystemLabel>
         </div>
 

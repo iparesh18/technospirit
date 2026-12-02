@@ -30,8 +30,8 @@ export default function Login() {
    * it is the one that can actually be crawled and the one that most needs it.
    */
   usePageMeta({
-    title: "Admin — TechnoSpirit",
-    description: "TechnoSpirit internal dashboard.",
+    title: "Admin — BITS",
+    description: "BITS internal dashboard.",
     noindex: true,
   });
 
@@ -90,7 +90,7 @@ export default function Login() {
     <div className="ts-login" data-zone="ink">
       <div className="ts-login-plate">
         <div className="ts-login-head">
-          <span className="ts-label ts-login-eyebrow">TECHNOSPIRIT / INTERNAL</span>
+          <span className="ts-label ts-login-eyebrow">BITS / INTERNAL</span>
           <span className="ts-login-rule" aria-hidden="true" />
         </div>
 

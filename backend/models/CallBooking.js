@@ -10,7 +10,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 /**
  * A booked call.
  *
- * TechnoSpirit phones the visitor, which decides the shape of this document:
+ * BITS phones the visitor, which decides the shape of this document:
  * `phone` is required and is the single most important field on it, and
  * `scheduledAt` is stored as a UTC instant with the visitor's IANA zone beside
  * it. Storing a wall-clock string plus a zone would make every read a parse;
@@ -101,7 +101,7 @@ const callBookingSchema = new mongoose.Schema(
       maxlength: [64, "Timezone is too long."],
     },
 
-    /** TechnoSpirit's own zone at the moment of booking, so a later change to
+    /** BITS' own zone at the moment of booking, so a later change to
      *  the schedule cannot retroactively reinterpret an old row. */
     businessTimezone: {
       type: String,

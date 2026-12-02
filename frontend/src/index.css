@@ -15,32 +15,49 @@
 @import "./styles/dashboard.css";
 
 /* ==========================================================================
-   TECHNOSPIRIT — DESIGN SYSTEM
-   Direction: Swiss Modernism 2.0 x Minimalist Monochrome
-   WHITE = space | BLACK = structure | RED = signal
+   BITS (Business IT Services) — DESIGN SYSTEM
+   Direction: Swiss Modernism 2.0, light theme
+   WHITE + ICE = ground | NAVY = headings | CHARCOAL = body | BLUE = brand,
+   primary buttons, links | ORANGE = the one accent (complement of the blue)
    Zero radius. No shadows. Hard rules. Typography is the interface.
+
+   One job per colour, one accent. Blue is the brand and the action colour;
+   orange — its complement — is spent sparingly on what should catch the eye:
+   highlighted words, indicators, active rules, hover states. Measured on
+   white: navy 11.4:1, charcoal 8.1:1, blue #1A73C2 4.9:1, orange-ink #C2410C
+   5.2:1 (small text; white labels on it 5.2:1), orange #EA580C 3.6:1 (large
+   type, rules and dots only), light blue 1.75:1 (tints and graphics only).
    ========================================================================== */
 
 @custom-variant dark (&:is(.dark *));
 
 @theme {
     /* — Palette ————————————————————————————————— */
-    --color-paper: #ffffff;
-    --color-ink: #000000;
-    --color-signal: #ff2d16;      /* graphics / large type / indicators (3.7:1 on paper) */
-    --color-signal-ink: #d91a05;  /* small red text on paper (5.1:1) */
-    --color-ash: #6b6b6b;         /* muted text on paper (5.4:1) */
-    --color-ash-dim: #9a9a9a;
-    --color-hair: #e4e4e4;        /* hairline on paper */
-    --color-smoke: #f4f4f4;
-    /* The one warm value in an otherwise neutral palette, and it exists for
-       exactly one surface: the footer plate that carries the logo. The mark is
-       black type with a red accent and needs a light ground, but pure paper
-       there reads as a hole punched in the footer — and it erases the white
-       dot in the logo's own artwork, which has nowhere else to go. Held light
-       enough that signal-ink still clears AA on it (4.59:1) and ash still
-       clears it for muted text (4.77:1); going any creamier fails both. */
-    --color-cream: #f6f2ea;
+    --color-paper: #ffffff;          /* white — main background */
+    --color-ink: #173b63;            /* deep navy — headings, important text */
+    --color-sky: #f3f8fd;            /* ice blue — alternate sections (every "ink" zone) */
+    --color-sky-deep: #e4eff9;       /* ice, one step down — subtle fills on ice */
+    --color-brand: #8bcbfa;          /* light blue — tints, graphics, selection */
+    --color-strong: #258fe5;         /* bright blue — focus rings, large graphics */
+    --color-strong-ink: #1a73c2;     /* brand blue — hero type, primary buttons, links (4.9:1) */
+    --color-orange: #ea580c;         /* the accent — large type, rules, dots (3.6:1) */
+    --color-orange-ink: #c2410c;     /* accent, text-safe — small text + fills under white labels (5.2:1) */
+    /* "signal" is the accent the components were built around: rules,
+       progress, indicators, active underlines. Now orange. */
+    --color-signal: #ea580c;
+    --color-signal-ink: #c2410c;     /* small accent text on light grounds */
+    --color-on-signal: #ffffff;      /* label on an orange-ink fill, 5.2:1 */
+    --color-error: #c81e1e;          /* form / validation errors only */
+    --color-ash: #4a5160;            /* charcoal — body + muted copy (8.1:1) */
+    --color-ash-dim: #8c94a1;
+    --color-hair: #dce6f1;           /* hairline on white */
+    --color-smoke: #f3f8fd;
+    /* Tailwind's black/white, re-pointed. Zones flip these below (see
+       [data-zone="ink"]), which is what turns every former black section into
+       an ice-blue one without touching its markup. */
+    --color-black: #173b63;
+    --color-white: #ffffff;
+    --color-cream: #ffffff;          /* footer plate: white on the ice footer */
 
     /* — Type ——————————————————————————————————— */
     --font-display: "Archivo Variable", "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -59,7 +76,7 @@
     --radius: 0px;
 }
 
-/* shadcn token contract, re-pointed at the TechnoSpirit palette ------------ */
+/* shadcn token contract, re-pointed at the BITS palette ------------ */
 @theme inline {
     --font-heading: var(--font-display);
     --color-background: var(--bg);
@@ -76,10 +93,10 @@
     --color-muted-foreground: var(--fg-muted);
     --color-accent: var(--subtle);
     --color-accent-foreground: var(--fg);
-    --color-destructive: var(--color-signal);
+    --color-destructive: var(--color-error);
     --color-border: var(--line);
     --color-input: var(--line);
-    --color-ring: var(--color-signal);
+    --color-ring: var(--color-strong);
     --radius-sm: 0px;
     --radius-md: 0px;
     --radius-lg: 0px;
@@ -91,23 +108,71 @@
 :root,
 [data-zone="paper"] {
     --bg: #ffffff;
-    --fg: #000000;
-    --fg-muted: #6b6b6b;
-    --line: #e4e4e4;
-    --line-strong: #000000;
-    --subtle: #f4f4f4;
-    --red-text: #d91a05;
+    --fg: #173b63;
+    --fg-muted: #4a5160;
+    --line: #dce6f1;
+    --line-strong: #173b63;
+    --subtle: #f3f8fd;
+    --red-text: #c2410c;
+    --signal-text: #c2410c;
+    --color-black: #173b63;
+    --color-white: #ffffff;
 }
 
+/* "ink" zones keep their name (the nav, cursor and zone probes all key off
+   it) but are now ice-blue grounds with navy type. Flipping Tailwind's
+   black/white here is what re-colours every bg-black / text-white/NN utility
+   inside them — the markup and the motion are untouched. */
 [data-zone="ink"] {
+    --bg: #f3f8fd;
+    --fg: #173b63;
+    --fg-muted: #4a5160;
+    --line: rgba(23, 59, 99, 0.14);
+    --line-strong: #173b63;
+    --subtle: #e4eff9;
+    --red-text: #c2410c;
+    --signal-text: #c2410c;
+    --color-black: #f3f8fd;
+    --color-white: #173b63;
+    color-scheme: light;
+}
+
+/* The exceptions that stay dark: the cinematic stages whose footage and
+   imagery are shot on black (/capabilities, the /lab video), and the admin
+   tool. They keep the original white-on-dark contract — only the accent
+   follows the new palette, through --color-signal. Any ink zone nested inside
+   them inherits the same values instead of flipping to light blue. */
+.cap-root,
+.cap-root [data-zone="ink"],
+.ts-lab-section,
+.ts-lab-section [data-zone="ink"],
+.ts-lab-handoff,
+.ts-seam,
+.ts-seam [data-zone="ink"],
+.ts-dash,
+.ts-dash [data-zone="ink"],
+.ts-login {
     --bg: #000000;
     --fg: #ffffff;
-    --fg-muted: #8f8f8f;
+    --fg-muted: #8f9db0;
     --line: rgba(255, 255, 255, 0.16);
     --line-strong: #ffffff;
-    --subtle: #111111;
-    --red-text: #ff2d16;
+    --subtle: #10243d;
+    --red-text: #fb923c;
+    --signal-text: #fb923c;
+    --color-black: #000000;
+    --color-white: #ffffff;
     color-scheme: dark;
+}
+
+/* Accent text: orange-ink on the light grounds (text-safe), light orange on
+   the dark stages. Words that are meant to stand out get .ts-highlight —
+   orange type, always set large (3.6:1 clears large-text AA). */
+.text-signal {
+    color: var(--signal-text, var(--color-signal));
+}
+.ts-highlight {
+    color: var(--color-orange);
 }
 
 @layer base {
@@ -135,13 +200,15 @@
     }
 
     ::selection {
-        background: var(--color-signal);
-        color: #ffffff;
+        background: var(--color-brand);
+        color: var(--color-ink);
     }
 
     /* Hard-edged, unmistakable focus ring — never removed, only restyled */
     :focus-visible {
-        outline: 2px solid var(--color-signal);
+        /* dark blue on light grounds, white on the dark stages — a yellow
+           ring would vanish on white */
+        outline: 2px solid var(--color-strong);
         outline-offset: 3px;
     }
 
@@ -514,7 +581,7 @@ html.lenis body {
 @property --ledger-ink {
     syntax: "<color>";
     inherits: false;
-    initial-value: rgba(0, 0, 0, 0.72);
+    initial-value: rgba(23, 59, 99, 0.72);
 }
 @property --ledger-wdth {
     syntax: "<percentage>";
@@ -565,11 +632,11 @@ html.lenis body {
 }
 
 .ts-ledger-row.is-near .ts-ledger-title {
-    --ledger-ink: rgba(0, 0, 0, 0.62);
+    --ledger-ink: rgba(23, 59, 99, 0.62);
     --ledger-wdth: 88%;
 }
 .ts-ledger-row.is-live .ts-ledger-title {
-    --ledger-ink: #000000;
+    --ledger-ink: #173b63;
     --ledger-wdth: 116%;
 }
 .ts-ledger-row.is-live .ts-ledger-num {
@@ -626,7 +693,7 @@ html.lenis body {
     }
 
     .ts-ledger-title {
-        --ledger-ink: rgba(0, 0, 0, 0.45);
+        --ledger-ink: rgba(23, 59, 99, 0.45);
         --ledger-wdth: 70%;
         /* vh in the middle term so eleven rows and their type shrink together
            on a short laptop instead of the stack outgrowing the viewport */
@@ -910,7 +977,7 @@ html.lenis body {
     text-align: right;
 }
 .ts-field-msg-error {
-    color: var(--color-signal-ink);
+    color: var(--color-error);
 }
 
 .ts-field-box {
@@ -971,10 +1038,10 @@ html.lenis body {
 /* Invalid: the rule is red and already drawn, so the field reads as flagged
    whether or not it currently holds focus. */
 .ts-field[data-invalid] .ts-field-label {
-    color: var(--color-signal-ink);
+    color: var(--color-error);
 }
 .ts-field[data-invalid] .ts-field-rule-live {
-    background: var(--color-signal);
+    background: var(--color-error);
     transform: scaleX(1);
 }
 
@@ -997,9 +1064,9 @@ html.lenis body {
     display: flex;
     align-items: flex-start;
     gap: 0.6rem;
-    border-left: 2px solid var(--color-signal);
+    border-left: 2px solid var(--color-error);
     padding: 0.55rem 0 0.55rem 0.75rem;
-    color: var(--color-signal-ink);
+    color: var(--color-error);
     text-transform: none;
     letter-spacing: 0.06em;
     line-height: 1.5;
@@ -1025,8 +1092,8 @@ html.lenis body {
     justify-content: space-between;
     gap: 1.5rem;
     overflow: hidden;
-    border: 1px solid var(--color-ink);
-    background: var(--color-ink);
+    border: 1px solid var(--color-strong-ink);
+    background: var(--color-strong-ink);
     color: var(--color-paper);
     padding: 1.15rem 1.75rem;
     cursor: pointer;
@@ -1045,7 +1112,7 @@ html.lenis body {
 .ts-cta-fill {
     position: absolute;
     inset: 0;
-    background: var(--color-signal);
+    background: var(--color-orange-ink);
     transform: scaleY(0);
     transform-origin: bottom center;
     transition: transform 500ms var(--ease-out-expo);
@@ -1058,6 +1125,17 @@ html.lenis body {
     position: relative;
     z-index: 1;
     font-size: 0.7rem;
+    transition: color 300ms var(--ease-out-expo);
+}
+.ts-cta-arrow {
+    transition: color 300ms var(--ease-out-expo);
+}
+/* white on blue at rest, white on the orange panel once it wipes up */
+.ts-cta:hover:not(:disabled) .ts-cta-label,
+.ts-cta:focus-visible .ts-cta-label,
+.ts-cta:hover:not(:disabled) .ts-cta-arrow,
+.ts-cta:focus-visible .ts-cta-arrow {
+    color: var(--color-on-signal);
 }
 .ts-cta-arrow {
     position: relative;
@@ -1111,9 +1189,9 @@ html.lenis body {
     gap: 1.5rem;
     overflow: hidden;
     margin-top: clamp(1.25rem, 2.2vw, 1.6rem);
-    border: 1px solid var(--color-ink);
+    border: 1px solid var(--color-strong-ink);
     background: transparent;
-    color: var(--color-ink);
+    color: var(--color-strong-ink);
     padding: 1.05rem 1.75rem;
     cursor: pointer;
 }
@@ -1125,7 +1203,7 @@ html.lenis body {
 .ts-bookcta-fill {
     position: absolute;
     inset: 0;
-    background: var(--color-signal);
+    background: var(--color-orange-ink);
     transform: scaleY(0);
     transform-origin: bottom center;
     transition: transform 500ms var(--ease-out-expo);
@@ -1154,7 +1232,7 @@ html.lenis body {
 .ts-bookcta-btn:focus-visible .ts-bookcta-label,
 .ts-bookcta-btn:hover .ts-bookcta-arrow,
 .ts-bookcta-btn:focus-visible .ts-bookcta-arrow {
-    color: #ffffff;
+    color: var(--color-on-signal);
 }
 .ts-bookcta-btn:hover .ts-bookcta-arrow,
 .ts-bookcta-btn:focus-visible .ts-bookcta-arrow {
@@ -1770,7 +1848,7 @@ html.ts-lab-locked body {
 }
 .ts-linefield-line[data-hot] {
     background: var(--color-signal);
-    box-shadow: 0 0 6px rgba(255, 45, 22, 0.55);
+    box-shadow: 0 0 6px rgba(234, 88, 12, 0.55);
 }
 
 /* ==========================================================================

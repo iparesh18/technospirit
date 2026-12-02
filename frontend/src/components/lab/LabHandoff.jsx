@@ -124,7 +124,7 @@ export default function LabHandoff() {
             data-h-body
             className="ts-body col-span-12 text-lg text-white/70 md:col-span-6 lg:col-span-5 lg:col-start-8"
           >
-            TechnoSpirit builds both halves, in that order. The site is what you
+            BITS builds both halves, in that order. The site is what you
             see of it.
           </p>
         </div>

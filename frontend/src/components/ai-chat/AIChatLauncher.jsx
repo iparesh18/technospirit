@@ -140,7 +140,7 @@ export default function AIChatLauncher() {
         tabIndex={isOpen ? -1 : 0}
         aria-expanded={isOpen}
         aria-haspopup="dialog"
-        aria-label="Open TechnoSpirit customer support"
+        aria-label="Open BITS customer support"
         /* Read by the stylesheet to colour the ring, and only the ring. */
         data-launcher-theme={theme}
         /* The site's cursor follower reads this attribute. */

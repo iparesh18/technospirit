@@ -2,7 +2,6 @@ import { lazy, Suspense, useEffect } from "react";
 import { BrowserRouter, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import RouteTransition from "@/components/layout/RouteTransition";
-import Cursor from "@/components/layout/Cursor";
 import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
 import AIChatLauncher from "@/components/ai-chat/AIChatLauncher";
@@ -100,7 +99,7 @@ function ScrollSync() {
 }
 
 /**
- * The public site: Lenis smooth scroll, the cursor follower, the route wipe,
+ * The public site: Lenis smooth scroll, the route wipe,
  * the fixed nav and the footer.
  *
  * Everything expressive on this project lives in here, and the split is the
@@ -111,7 +110,6 @@ function MarketingShell() {
 
   return (
     <SmoothScroll>
-      <Cursor />
       <RouteTransition />
       <div className="ts-grain-layer" aria-hidden="true" />
 

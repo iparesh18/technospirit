@@ -32,7 +32,7 @@ export default async function bootstrapAdmin() {
   const admin = await Admin.create({
     email: adminEmail,
     passwordHash,
-    name: "TechnoSpirit Admin",
+    name: "BITS Admin",
     mustChangePassword: true,
   });
 

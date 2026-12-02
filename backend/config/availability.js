@@ -1,7 +1,7 @@
 import env from "./env.js";
 
 /**
- * WHEN TECHNOSPIRIT CAN BE CALLED — the one file to edit.
+ * WHEN BITS CAN BE CALLED — the one file to edit.
  *
  * Every scheduling rule the booking system has lives here. Nothing else in the
  * codebase decides a working day, an opening hour or a slot length, and there
@@ -13,9 +13,9 @@ import env from "./env.js";
  *
  * ── The timezone question ──────────────────────────────────────────────────
  *
- * Slots are generated in TECHNOSPIRIT'S timezone, not the visitor's. That is
- * the only correct model for this business process: TechnoSpirit places the
- * call, so the slot has to fall inside TechnoSpirit's working day. The visitor
+ * Slots are generated in BITS' timezone, not the visitor's. That is
+ * the only correct model for this business process: BITS places the
+ * call, so the slot has to fall inside BITS' working day. The visitor
  * never sees that timezone as a number to convert — the API sends UTC instants
  * and the popup renders them in the visitor's own zone with the zone named
  * next to them, so "1:00 PM" always means one o'clock where the reader is

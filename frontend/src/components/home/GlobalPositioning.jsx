@@ -80,8 +80,8 @@ export default function GlobalPositioning() {
                   the southern graticule at every width. */}
               <div className="mt-4 flex items-end justify-between gap-4 border-t border-white/16 pt-4">
                 <div>
-                  <div className="ts-display-wide text-[1.5rem] text-signal sm:text-[1.9rem]">
-                    {zones[active]?.code}
+                  <div className="ts-display-wide text-[1.5rem] sm:text-[1.9rem]">
+                    <span className="ts-highlight">{zones[active]?.code}</span>
                   </div>
                   <div className="ts-label mt-1 text-white/45">{zones[active]?.city}</div>
                 </div>

@@ -88,10 +88,10 @@ export default function BookCallModal({ state, onClose }) {
 
   const [slots, setSlots] = useState(null);
   /**
-   * TechnoSpirit's own zone, as reported by the availability endpoint.
+   * BITS' own zone, as reported by the availability endpoint.
    *
    * Every time in this popup is printed in it. That is the deliberate choice:
-   * the calendar is TechnoSpirit's working day, the clients this is built for
+   * the calendar is BITS' working day, the clients this is built for
    * are in the US, and a published standard beats a per-visitor rendering that
    * showed an Indian reader slots at 12:30 AM. Null until the first response —
    * the calendar does not render before then.
@@ -430,7 +430,7 @@ export default function BookCallModal({ state, onClose }) {
       </p>
 
       <p className="ts-body ts-bk-done-lead">
-        Your call with TechnoSpirit is confirmed.
+        Your call with BITS is confirmed.
       </p>
 
       <div className="ts-bk-done-when">

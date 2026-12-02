@@ -13,7 +13,7 @@ export default function NotFound() {
    * URLs out of the index.
    */
   usePageMeta({
-    title: "404 — Page not found — TechnoSpirit",
+    title: "404 — Page not found — BITS",
     description: "That route doesn't resolve.",
     noindex: true,
   });

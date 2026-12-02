@@ -20,7 +20,7 @@ export default function AIThinkingIndicator() {
         <span className="ts-ai-think-dot" />
         <span className="ts-ai-think-dot" />
       </span>
-      <span className="sr-only">TechnoSpirit AI is thinking</span>
+      <span className="sr-only">BITS AI is thinking</span>
     </div>
   );
 }

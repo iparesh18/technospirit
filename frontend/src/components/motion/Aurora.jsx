@@ -145,15 +145,18 @@ void main() {
   float midPoint = 0.20;
   float auroraAlpha = smoothstep(midPoint - uBlend * 0.5, midPoint + uBlend * 0.5, intensity);
 
-  vec3 auroraColor = intensity * rampColor;
+  // Light theme: the ramp colour is used as-is. Scaling it by intensity made
+  // a glow on black but a grey smudge on light blue; alpha still carries the
+  // shape, so the motion is unchanged.
+  vec3 auroraColor = rampColor;
 
   fragColor = vec4(auroraColor * auroraAlpha, auroraAlpha);
 }
 `;
 
 export default function Aurora({
-  /** left → centre → right of the ramp. Ember, signal, ember. No third hue. */
-  colorStops = ["#2a0704", "#ff2d16", "#5c1008"],
+  /** left → centre → right of the ramp. Light blue, pale blue, light blue — kept light so dark-blue type over it holds contrast. */
+  colorStops = ["#8bcbfa", "#c4e5fd", "#8bcbfa"],
   amplitude = 1.05,
   blend = 0.62,
   speed = 0.5,

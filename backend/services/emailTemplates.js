@@ -1,7 +1,7 @@
 import { escapeHtml } from "../utils/sanitize.js";
 
 /**
- * TechnoSpirit email identity.
+ * BITS email identity.
  *
  * Email HTML is not web HTML. What is used here and why:
  *   - tables for layout, because Outlook (Word rendering engine) does not do
@@ -41,7 +41,7 @@ const preheader = (text) =>
   )}</div>`;
 
 /**
- * The shell every TechnoSpirit email sits in: centred 600px column on a smoke
+ * The shell every BITS email sits in: centred 600px column on a smoke
  * ground, black rule at the top, wordmark, content, then the baseline.
  */
 function shell({ title, preview, body }) {
@@ -71,7 +71,7 @@ ${preheader(preview)}
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
               <tr>
                 <td align="left" style="font-family:${SANS};font-size:17px;font-weight:800;letter-spacing:-0.01em;color:${INK};">
-                  TECHNOSPIRIT
+                  BITS
                 </td>
                 <td align="right">${label("Build. Automate. Scale.")}</td>
               </tr>
@@ -86,7 +86,7 @@ ${body}
           <td style="padding:24px 40px 30px 40px;border-top:1px solid ${HAIR};">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
               <tr>
-                <td align="left">${label("TechnoSpirit")}</td>
+                <td align="left">${label("BITS")}</td>
                 <td align="right">${label("Without Borders.")}</td>
               </tr>
             </table>
@@ -137,7 +137,7 @@ export function customerConfirmation({ name, message, purpose }) {
 
         <tr>
           <td style="padding:14px 40px 0 40px;font-family:${SANS};font-size:16px;line-height:1.65;color:${ASH};">
-            Thanks for reaching out to TechnoSpirit.<br /><br />
+            Thanks for reaching out to BITS.<br /><br />
             We&rsquo;ve received your inquiry and our team will review the details shortly.
             We&rsquo;ll come back to you with the system that solves it, what it takes, and
             how long it runs.
@@ -173,7 +173,7 @@ export function customerConfirmation({ name, message, purpose }) {
     "",
     `Hi ${firstName},`,
     "",
-    "Thanks for reaching out to TechnoSpirit.",
+    "Thanks for reaching out to BITS.",
     "",
     "We've received your inquiry and our team will review the details shortly.",
     "We'll get back to you soon.",
@@ -182,14 +182,14 @@ export function customerConfirmation({ name, message, purpose }) {
     purpose ? `Purpose: ${purpose}` : null,
     message,
     "",
-    "TechnoSpirit",
+    "BITS",
     "Build. Automate. Scale.",
   ]
     .filter((line) => line !== null)
     .join("\n");
 
   return {
-    subject: "We received your message — TechnoSpirit",
+    subject: "We received your message — BITS",
     html: shell({
       title: "We received your message",
       preview: "We've received your inquiry and will review the details shortly.",
@@ -273,7 +273,7 @@ export function internalNotification({ name, email, purpose, message, createdAt,
               <tr>
                 <td style="background:${INK};">
                   <a href="mailto:${encodeURI(email)}?subject=${encodeURIComponent(
-                    "Re: Your TechnoSpirit inquiry",
+                    "Re: Your BITS inquiry",
                   )}"
                      style="display:inline-block;padding:14px 26px;font-family:${MONO};font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:${PAPER};text-decoration:none;">
                     Reply to ${escapeHtml(name)} &#8599;
@@ -378,7 +378,7 @@ export function bookingConfirmation({
   const firstName = String(name || "").trim().split(/\s+/)[0] || "there";
 
   /**
-   * The booking clock leads, and it is TechnoSpirit's — the same Eastern Time
+   * The booking clock leads, and it is BITS' — the same Eastern Time
    * the popup labelled every slot with. This email has to repeat the time the
    * visitor actually pressed; leading with their own zone instead would state
    * a different-looking number for the same instant and read as a mistake.
@@ -421,7 +421,7 @@ export function bookingConfirmation({
 
         <tr>
           <td style="padding:14px 40px 0 40px;font-family:${SANS};font-size:16px;line-height:1.65;color:${ASH};">
-            Your call with TechnoSpirit has been booked successfully.
+            Your call with BITS has been booked successfully.
           </td>
         </tr>
 
@@ -477,7 +477,7 @@ ${
           <td style="padding:26px 40px 0 40px;font-family:${SANS};font-size:16px;line-height:1.65;color:${ASH};">
             Please be available at the scheduled time so our team can reach you.<br /><br />
             We&rsquo;ll use the conversation to understand what you&rsquo;re looking to build, the
-            problem you&rsquo;re trying to solve, and how TechnoSpirit may be able to help.
+            problem you&rsquo;re trying to solve, and how BITS may be able to help.
           </td>
         </tr>
 ${
@@ -506,7 +506,7 @@ ${
 
         <tr>
           <td style="padding:26px 40px 40px 40px;font-family:${SANS};font-size:15px;line-height:1.6;color:${INK};">
-            <strong style="font-weight:800;">TechnoSpirit</strong><br />
+            <strong style="font-weight:800;">BITS</strong><br />
             <span style="color:${ASH};">AI &middot; Automation &middot; Digital Engineering</span>
           </td>
         </tr>`;
@@ -516,7 +516,7 @@ ${
     "",
     `Hi ${firstName},`,
     "",
-    "Your call with TechnoSpirit has been booked successfully.",
+    "Your call with BITS has been booked successfully.",
     "",
     "— CALL DETAILS —",
     when.date,
@@ -527,7 +527,7 @@ ${
     "",
     "Please be available at the scheduled time so our team can reach you.",
     "We'll use the conversation to understand what you're looking to build, the",
-    "problem you're trying to solve, and how TechnoSpirit may be able to help.",
+    "problem you're trying to solve, and how BITS may be able to help.",
     discussion ? "" : null,
     discussion ? "— WHAT YOU'D LIKE TO DISCUSS —" : null,
     discussion || null,
@@ -535,14 +535,14 @@ ${
     "If anything changes, simply reply to this email and let us know.",
     "Looking forward to speaking with you.",
     "",
-    "TechnoSpirit",
+    "BITS",
     "AI · Automation · Digital Engineering",
   ]
     .filter((line) => line !== null)
     .join("\n");
 
   return {
-    subject: "Your call with TechnoSpirit is confirmed",
+    subject: "Your call with BITS is confirmed",
     html: shell({
       title: "Your call is confirmed",
       preview: `${when.date} at ${when.time} ${when.zone} — we'll call ${phone}.`,

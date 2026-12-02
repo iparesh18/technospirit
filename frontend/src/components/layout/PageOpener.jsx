@@ -91,7 +91,7 @@ export default function PageOpener({
           </span>
           <span data-open-meta>
             <SystemLabel className={cn("hidden sm:inline-flex", ink && "text-white/40")}>
-              TECHNOSPIRIT / GLOBAL
+              BITS / GLOBAL
             </SystemLabel>
           </span>
         </div>
@@ -107,10 +107,13 @@ export default function PageOpener({
                 data-open-word
                 className={cn(
                   "ts-display-tight block text-[clamp(3rem,13vw,12rem)] will-change-transform",
-                  i === lines.length - 1 && lines.length > 1 ? "text-signal" : "",
                 )}
               >
-                {line}
+                {i === lines.length - 1 && lines.length > 1 ? (
+                  <span className="ts-highlight">{line}</span>
+                ) : (
+                  line
+                )}
               </span>
             </span>
           ))}

@@ -129,7 +129,7 @@ export default function BookingDetail({ id, onClose, onStatusChanged }) {
    * Three clocks can disagree about one instant, so the pane names all three
    * and is explicit about which is which.
    *
-   * The BOOKING clock leads — TechnoSpirit's own zone, the one the popup
+   * The BOOKING clock leads — BITS' own zone, the one the popup
    * labelled every slot with and the one both emails state. That is the time
    * the client agreed to, so it is the time to dial at.
    */

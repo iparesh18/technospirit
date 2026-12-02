@@ -25,7 +25,7 @@ const SEGMENTS = [
 ];
 
 /**
- * The call time on the BOOKING clock — TechnoSpirit's own zone.
+ * The call time on the BOOKING clock — BITS' own zone.
  *
  * The same time the popup labelled the slot with and the same time both emails
  * state, which is the only one the client ever agreed to. The client's own zone
@@ -72,7 +72,7 @@ function callTime(booking) {
  * — one entry in SECTIONS and two routes.
  */
 export default function BookedCalls() {
-  usePageMeta({ title: "Booked calls — TechnoSpirit Admin", noindex: true });
+  usePageMeta({ title: "Booked calls — BITS Admin", noindex: true });
 
   const { id: selectedId } = useParams();
   const navigate = useNavigate();

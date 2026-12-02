@@ -1,9 +1,9 @@
-# TechnoSpirit — AGENTS.md
+﻿# TechnoSpirit — AGENTS.md
 
 > Compressed operational context for OpenCode sessions. Detailed history lives in `frontend/PROJECT_MEMORY.md` (treat as source of truth; keep there, do not delete). Cross-session history is in Claude-Mem (project `technospirit`).
 
 ## Overview
-Marketing site + unlinked admin dashboard for TechnoSpirit. Public site is a cinematic, scroll-driven experience. Design language is **locked: Swiss Modernism 2.0 x Minimalist Monochrome** — zero border-radius, no shadows/gradients/glass; hairlines + hard rules; typography IS the interface.
+Marketing site + unlinked admin dashboard for **BITS (Business IT Services)** — rebranded from TechnoSpirit on 2026-12-01 (domain/URLs, env var names, DB names and file names still say technospirit). Public site is a cinematic, scroll-driven experience. Design language: Swiss Modernism 2.0, **light theme** (white + light blue grounds, dark-blue type, yellow highlighter) — zero border-radius, no shadows/glass; hairlines + hard rules; typography IS the interface.
 
 ## Stack
 - **frontend/** — React 19 + Vite 8 (**JavaScript, not TS**), Tailwind **v4 CSS-first** (no `tailwind.config.js`; theme via `@theme` in `src/index.css`), shadcn 4 + radix-ui, `gsap` 3.15 + `@gsap/react`, `lenis`, `react-router-dom` 7, `lucide-react`, `scrolly-video` (**/lab only**). Self-hosted fonts: `@fontsource-variable/archivo` + `jetbrains-mono` (never reintroduce Google Fonts links). devDeps: `sharp`, `ffmpeg-static`, `ffprobe-static` (npm binaries ARE ffmpeg), `oxlint`, `shadcn`.
@@ -20,9 +20,11 @@ Marketing site + unlinked admin dashboard for TechnoSpirit. Public site is a cin
 - Backend API: `POST /api/contact`, `GET /api/health`, `POST /api/auth/login|logout`, `GET /api/auth/me`, `GET /api/admin/stats`, `GET|PATCH /api/admin/inquiries*`. `requireAuth` via `router.use("/admin", ...)`.
 
 ## Design tokens / rules
-- `--color-paper #fff · --color-ink #000 · --color-signal #ff2d16` (large type only) `· --color-signal-ink #d91a05 · --color-ash · --color-hair`. Red stays scarce; one full-bleed red moment (`FinalCta` on Home — do not invert).
+- Palette (2026-12-01, v3): `--color-paper #fff` · `--color-sky #F3F8FD` (ice — alternate sections) · `--color-ink #173B63` (navy — headings + the one navy band, FinalCta) · `--color-ash #4A5160` (charcoal body) · `--color-strong-ink #1A73C2` (brand blue — hero type, primary buttons, links) · `--color-brand #8BCBFA` (light blue — tints/graphics/selection only) · `--color-strong #258FE5` (focus rings) · **accent orange** `--color-orange #EA580C` (large type, rules, dots) / `--color-orange-ink #C2410C` (small text, fills under white labels). `--color-signal` = orange. No cyan/yellow/green.
+- Buttons: solid = brand blue + white label → orange-ink wipe on hover (label stays white). Outline = brand-blue border/text → same wipe. Small hover fills = orange-ink + white. Highlighted words = `.ts-highlight` (orange, large only). Home hero: words brand blue, full stops orange.- `data-zone="ink"` sections are now ice-blue: `[data-zone="ink"]` flips Tailwind `--color-black`/`--color-white` (black→ice bg, white→navy text). `.cap-root`, `.ts-lab-section`, `.ts-seam`, `.ts-lab-handoff`, `.ts-dash`, `.ts-login` stay black (index.css exemption block).
+- Brand lockup is typeset SVG in `components/brand/BrandLogo.jsx` (old logo PNGs unused). Mouse follower (`Cursor.jsx`) removed from `MarketingShell` per user (file kept).
 - Typography: Archivo variable **`wdth 62..125%` axis via `font-stretch`** (NEVER `font-variation-settings`). JetBrains Mono = `.ts-label` microcopy (min 11px).
-- Zone system: sections declare `data-zone="paper"|"ink"`. Section padding owned only by `ts-act`, `ts-act-sm`, `ts-act-open`.
+- Zone system: sections declare `data-zone="paper"|"ink"` (ink = light blue now). Section padding owned only by `ts-act`, `ts-act-sm`, `ts-act-open`.
 - **No fabricated proof** (no fake testimonials/logos/metrics/years). Only ONE real ScrollTrigger pin site-wide (Home horizontal act); later "pins" are CSS `position: sticky`.
 
 ## Motion — load-bearing rules (each cost a real bug)

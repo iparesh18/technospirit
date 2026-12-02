@@ -83,14 +83,14 @@ export default function Globe({
     // outline
     ctx.beginPath();
     ctx.arc(cx, cy, R, 0, Math.PI * 2);
-    ctx.strokeStyle = "rgba(255,255,255,0.22)";
+    ctx.strokeStyle = "rgba(37,143,229,0.28)";
     ctx.lineWidth = 1;
     ctx.stroke();
 
     // graticule — front hemisphere only, so the sphere reads as solid
     for (const line of GRATICULE) {
       ctx.beginPath();
-      ctx.strokeStyle = line.equator ? "rgba(255,255,255,0.26)" : "rgba(255,255,255,0.11)";
+      ctx.strokeStyle = line.equator ? "rgba(37,143,229,0.4)" : "rgba(37,143,229,0.16)";
       let drawing = false;
       for (const [lat, lon] of line.pts) {
         const p = project(lat, lon, spin);
@@ -128,12 +128,12 @@ export default function Globe({
         // a ring pulls the eye to the row you are reading
         ctx.beginPath();
         ctx.arc(sx, sy, 16, 0, Math.PI * 2);
-        ctx.strokeStyle = "#ff2d16";
+        ctx.strokeStyle = "#ea580c";
         ctx.lineWidth = 1;
         ctx.stroke();
       }
 
-      ctx.fillStyle = active ? "#ff2d16" : "rgba(255,255,255,0.75)";
+      ctx.fillStyle = active ? "#ea580c" : "rgba(23,59,99,0.7)";
       ctx.fillRect(sx - s / 2, sy - s / 2, s, s);
       ctx.globalAlpha = 1;
     });

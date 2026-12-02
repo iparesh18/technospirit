@@ -5,7 +5,7 @@ import env from "../../config/env.js";
  * Groq, via the official `groq-sdk`.
  *
  * This file is one of exactly two places in the codebase that import a vendor
- * SDK or know a vendor's request shape. It contains no TechnoSpirit rules: the
+ * SDK or know a vendor's request shape. It contains no BITS rules: the
  * system instruction, the knowledge base, the length ceiling and the grounding
  * rules all arrive as arguments and are passed straight through. Swapping the
  * active provider changes which of these files runs and nothing else.

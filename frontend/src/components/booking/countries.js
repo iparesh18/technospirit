@@ -4,7 +4,7 @@
  * Static data, not a dependency and not an API call. Two fields do real work
  * on the booking form — the country the visitor is in (stored, and the source
  * of the dashboard's country tag) and the dial code that prefixes the number
- * TechnoSpirit will actually ring.
+ * BITS will actually ring.
  *
  * Format is [ISO-3166-1 alpha-2, name, dial code] rather than an array of
  * objects: this list is ~240 entries and the tuple form is roughly a third of

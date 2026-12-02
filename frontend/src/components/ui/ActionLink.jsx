@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * The primary CTA. Built on the shadcn Button primitive (asChild → router
- * Link), then re-skinned completely: zero radius, hard black slab, and a red
+ * Link), then re-skinned completely: zero radius, brand-blue slab, and an orange
  * panel that wipes up from the bottom edge on hover. No shadows, no gradient.
  */
 export function ActionLink({ to, children, className, tone = "solid", ...props }) {
@@ -26,20 +26,20 @@ export function ActionLink({ to, children, className, tone = "solid", ...props }
           className={cn(
             "relative flex w-full items-center justify-between gap-6 border px-7 py-5 sm:px-9 sm:py-6",
             tone === "solid"
-              ? "border-[var(--fg)] bg-[var(--fg)] text-[var(--bg)]"
-              : "border-[var(--line-strong)] bg-transparent text-[var(--fg)]",
+              ? "border-strong-ink bg-strong-ink text-paper"
+              : "border-strong-ink bg-transparent text-strong-ink",
           )}
         >
-          {/* red signal panel wipes up from the baseline */}
+          {/* orange accent panel wipes up from the baseline */}
           <span
             aria-hidden="true"
-            className="absolute inset-0 origin-bottom scale-y-0 bg-signal transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/cta:scale-y-100 group-focus-visible/cta:scale-y-100"
+            className="absolute inset-0 origin-bottom scale-y-0 bg-orange-ink transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/cta:scale-y-100 group-focus-visible/cta:scale-y-100"
           />
-          <span className="ts-label relative z-10 text-[0.7rem] transition-colors duration-300 group-hover/cta:text-white group-focus-visible/cta:text-white">
+          <span className="ts-label relative z-10 text-[0.7rem] transition-colors duration-300 group-hover/cta:text-on-signal group-focus-visible/cta:text-on-signal">
             {children}
           </span>
           <ArrowUpRight
-            className="relative z-10 size-4 shrink-0 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/cta:translate-x-1 group-hover/cta:-translate-y-1 group-hover/cta:text-white"
+            className="relative z-10 size-4 shrink-0 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/cta:translate-x-1 group-hover/cta:-translate-y-1 group-hover/cta:text-on-signal"
             strokeWidth={1.75}
           />
         </span>

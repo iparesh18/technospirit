@@ -11,7 +11,7 @@ import { trackPageView } from "@/lib/analytics";
  * canonical that contradicts the sitemap as a reason to distrust both.
  */
 export const SITE_ORIGIN = "https://technospirit.tech";
-export const SITE_NAME = "TechnoSpirit";
+export const SITE_NAME = "BITS";
 
 /** Share card used when a route does not name its own. 1200x630. */
 export const DEFAULT_SHARE_IMAGE = `${SITE_ORIGIN}/images/og-technospirit.png`;
@@ -169,9 +169,9 @@ export default function usePageMeta({
     setTag("meta", "property", "og:image", "content", shareImage);
     setTag("meta", "property", "og:image:width", "content", "1200");
     setTag("meta", "property", "og:image:height", "content", "630");
-    // Every route's title already ends in "— TechnoSpirit" (or, on the home
+    // Every route's title already ends in "— BITS" (or, on the home
     // page, begins with it), so prefixing the brand again produced
-    // "TechnoSpirit — TechnoSpirit — …". The title alone is the description.
+    // "BITS — BITS — …". The title alone is the description.
     setTag("meta", "property", "og:image:alt", "content", title || SITE_NAME);
 
     /* ── Twitter / X ────────────────────────────────────────────────── */

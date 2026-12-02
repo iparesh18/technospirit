@@ -117,11 +117,11 @@ function NavMark({ onInk, alt, className }) {
       asset="nav"
       alt={alt}
       className={cn(
-        "h-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] [--ts-tm-size:max(7px,5cqw)]",
+        "h-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
+        // the lockup is drawn in currentColor, so the zone sets its colour
+        onInk ? "text-white" : "text-black",
         className,
       )}
-      imgClassName={onInk ? "brightness-0 invert" : undefined}
-      markClassName="text-current"
     />
   );
 }
@@ -156,7 +156,7 @@ function MobileMenu({ open, onOpenChange }) {
         >
           <DialogPrimitive.Title className="sr-only">Site navigation</DialogPrimitive.Title>
           <DialogPrimitive.Description className="sr-only">
-            Primary navigation links for TechnoSpirit.
+            Primary navigation links for BITS.
           </DialogPrimitive.Description>
 
           {/* header row */}
@@ -164,7 +164,7 @@ function MobileMenu({ open, onOpenChange }) {
             <span className="ts-label text-white/60">
               <span className="text-signal">●</span> MENU / OPEN
             </span>
-            <DialogPrimitive.Close className="ts-label border border-white/25 px-4 py-2.5 text-white transition-colors duration-300 hover:border-signal hover:bg-signal">
+            <DialogPrimitive.Close className="ts-label border border-white/25 px-4 py-2.5 text-white transition-colors duration-300 hover:border-orange-ink hover:bg-orange-ink hover:text-on-signal">
               CLOSE
             </DialogPrimitive.Close>
           </div>
@@ -177,7 +177,7 @@ function MobileMenu({ open, onOpenChange }) {
                 to={item.to}
                 onClick={() => onOpenChange(false)}
                 style={{ "--i": i }}
-                className="group/row flex items-center justify-between border-b border-white/16 px-5 py-6 transition-colors duration-200 active:bg-signal"
+                className="group/row flex items-center justify-between border-b border-white/16 px-5 py-6 transition-colors duration-200 active:bg-orange-ink"
               >
                 <span className="ts-mask flex items-baseline gap-3" data-menu-row>
                   <span className="ts-display block text-[clamp(2.4rem,13vw,4.5rem)] text-white">
@@ -191,7 +191,7 @@ function MobileMenu({ open, onOpenChange }) {
               to="/contact"
               onClick={() => onOpenChange(false)}
               data-menu-cta
-              className="flex items-center justify-between border-b border-white/16 bg-signal px-5 py-6 text-white"
+              className="flex items-center justify-between border-b border-white/16 bg-orange-ink px-5 py-6 text-on-signal"
             >
               <span className="ts-label text-[0.72rem]">START A PROJECT</span>
               <ArrowUpRight className="size-5" strokeWidth={1.75} />
@@ -311,7 +311,7 @@ export default function Nav() {
 
   return (
     <>
-      <a href="#main" className="ts-skip-link ts-label bg-signal px-4 py-3 text-white">
+      <a href="#main" className="ts-skip-link ts-label bg-orange-ink px-4 py-3 text-on-signal">
         Skip to content
       </a>
 
@@ -331,7 +331,7 @@ export default function Nav() {
           <Link
             to="/"
             data-cursor="open"
-            aria-label="TechnoSpirit — home"
+            aria-label="BITS — home"
             className="group/mark flex shrink-0 items-center"
           >
             {/*
@@ -362,7 +362,7 @@ export default function Nav() {
               <BrandLogo> for where the mark sits against the artwork.
             */}
             <span className="relative block h-12 overflow-hidden sm:h-14 xl:h-16">
-              <NavMark onInk={onInk} alt="TechnoSpirit" className="group-hover/mark:-translate-y-full" />
+              <NavMark onInk={onInk} alt="BITS — Business IT Services" className="group-hover/mark:-translate-y-full" />
               <NavMark
                 onInk={onInk}
                 className="absolute top-0 left-0 translate-y-full group-hover/mark:translate-y-0"
@@ -385,9 +385,9 @@ export default function Nav() {
             >
               <span
                 aria-hidden="true"
-                className="absolute inset-0 origin-bottom scale-y-0 bg-signal transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/start:scale-y-100"
+                className="absolute inset-0 origin-bottom scale-y-0 bg-orange-ink transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/start:scale-y-100"
               />
-              <span className="ts-label relative z-10 flex items-center gap-2 text-[0.66rem] transition-colors duration-300 group-hover/start:text-white">
+              <span className="ts-label relative z-10 flex items-center gap-2 text-[0.66rem] transition-colors duration-300 group-hover/start:text-on-signal">
                 START A PROJECT
                 <ArrowUpRight className="size-3.5" strokeWidth={2} />
               </span>
@@ -398,7 +398,7 @@ export default function Nav() {
               type="button"
               onClick={() => setMenuOpen(true)}
               aria-label="Open navigation menu"
-              className="ts-label relative border border-current px-4 py-3 text-[0.66rem] transition-colors duration-300 hover:bg-signal hover:text-white xl:hidden"
+              className="ts-label relative border border-current px-4 py-3 text-[0.66rem] transition-colors duration-300 hover:bg-orange-ink hover:text-on-signal xl:hidden"
             >
               MENU
             </button>

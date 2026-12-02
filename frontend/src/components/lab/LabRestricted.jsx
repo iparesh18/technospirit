@@ -26,7 +26,7 @@ export default function LabRestricted() {
 
       <div className="ts-shell relative py-24">
         <div className="flex items-center justify-between gap-4 border-b border-ink pb-4">
-          <SystemLabel className="text-ink">TECHNOSPIRIT</SystemLabel>
+          <SystemLabel className="text-ink">BITS</SystemLabel>
           <SystemLabel className="text-ash">DESKTOP</SystemLabel>
         </div>
 

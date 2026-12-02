@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import env from "../../config/env.js";
 
 /**
- * The TechnoSpirit knowledge base.
+ * The BITS knowledge base.
  *
  * Read once at import time and rendered once into a compact block of text. The
  * file is ~7 kB of JSON; re-serialising it per request would be pure waste, and
@@ -81,7 +81,7 @@ function render(k) {
   );
 
   sections.push(
-    ["## WHY TECHNOSPIRIT", ...k.why_us.map((r) => `  - ${r.title}: ${r.body}`)].join("\n"),
+    ["## WHY BITS", ...k.why_us.map((r) => `  - ${r.title}: ${r.body}`)].join("\n"),
   );
 
   sections.push(
@@ -90,7 +90,7 @@ function render(k) {
 
   sections.push(
     [
-      "## WHAT TECHNOSPIRIT REFUSES TO DO",
+      "## WHAT BITS REFUSES TO DO",
       ...k.positioning.refusals.map((r) => `  - ${r.title}: ${r.body}`),
     ].join("\n"),
   );
@@ -139,7 +139,7 @@ export function buildKnowledgeContext(question) {
      * that goes stale the first time the working week changes.
      */
     "## BOOKING A CALL",
-    "  A visitor can book a call and TechnoSpirit will phone them at the time they pick.",
+    "  A visitor can book a call and BITS will phone them at the time they pick.",
     "  It happens in a popup on the /contact page — they choose a day and a time from the",
     "  slots that are actually free, leave a phone number with its country code, and get a",
     "  confirmation email. The UI shows a BOOK A CALL button alongside your answer whenever",

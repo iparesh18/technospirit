@@ -424,7 +424,7 @@ export default function ScrollVideoStage({ store, travel, children, onReady }) {
     <section
       ref={section}
       data-zone="ink"
-      aria-label="TechnoSpirit Lab — the machine, opened"
+      aria-label="BITS Lab — the machine, opened"
       className="ts-lab-section"
       style={{ "--lab-travel": travel }}
     >

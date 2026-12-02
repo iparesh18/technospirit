@@ -145,7 +145,7 @@ export default function ServiceGroup({ group, zone = "paper" }) {
                               className={cn(
                                 "ts-label border px-3 py-2 transition-colors duration-300",
                                 ink
-                                  ? "border-white/20 text-white/65 hover:border-signal hover:bg-signal hover:text-white"
+                                  ? "border-white/20 text-white/65 hover:border-orange-ink hover:bg-orange-ink hover:text-on-signal"
                                   : "border-hair text-ash hover:border-signal hover:text-signal-ink",
                               )}
                             >

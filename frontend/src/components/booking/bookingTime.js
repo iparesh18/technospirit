@@ -7,7 +7,7 @@
  * zone the caller names — and every label the popup prints comes out of this
  * file.
  *
- * The popup names TechnoSpirit's own zone, not the reader's. Eastern Time is
+ * The popup names BITS' own zone, not the reader's. Eastern Time is
  * the published standard for booking a call because that is when the team is
  * on the phone, and a US client — the audience this is for — sees their own
  * clock anyway. `visitorTimeZone` is still used, for two things: the secondary

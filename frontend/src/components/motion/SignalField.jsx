@@ -37,8 +37,8 @@ export default function SignalField({
   className,
   dot = 3,
   gap = 34,
-  baseColor = "rgba(255,255,255,0.16)",
-  activeColor = "#ff2d16",
+  baseColor = "rgba(37,143,229,0.22)",
+  activeColor = "#ea580c",
   proximity = 190,
   push = 16,
   /**

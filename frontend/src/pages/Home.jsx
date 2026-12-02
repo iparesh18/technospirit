@@ -23,9 +23,9 @@ const JSON_LD = [
   ...siteGraph,
   webPage({
     path: "/",
-    name: "TechnoSpirit — Build. Automate. Scale. Without Borders.",
+    name: "BITS — Build. Automate. Scale. Without Borders.",
     description:
-      "TechnoSpirit engineers websites, AI automation and digital growth systems for businesses, teams and markets across time zones.",
+      "BITS (Business IT Services) engineers websites, AI automation and digital growth systems for businesses, teams and markets across time zones.",
   }),
 ];
 
@@ -37,9 +37,9 @@ const JSON_LD = [
  */
 export default function Home() {
   usePageMeta({
-    title: "TechnoSpirit — Build. Automate. Scale. Without Borders.",
+    title: "BITS — Build. Automate. Scale. Without Borders.",
     description:
-      "TechnoSpirit engineers websites, AI automation and digital growth systems for businesses, teams and markets across time zones.",
+      "BITS (Business IT Services) engineers websites, AI automation and digital growth systems for businesses, teams and markets across time zones.",
     jsonLd: JSON_LD,
   });
 

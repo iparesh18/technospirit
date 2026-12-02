@@ -94,7 +94,7 @@ export default function DashboardLayout() {
         </button>
 
         <span className="ts-dash-mark">
-          TECHNOSPIRIT
+          BITS
           <span className="ts-dash-mark-sub">ADMIN</span>
         </span>
 

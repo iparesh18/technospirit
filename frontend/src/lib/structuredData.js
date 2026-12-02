@@ -35,7 +35,7 @@ const SITE_ID = `${SITE_ORIGIN}/#website`;
  * The registered address is real and is published in the footer, so it is
  * included. But LocalBusiness is a claim about a *place of business a customer
  * visits* — it carries openingHours, priceRange, areaServed and a Maps-facing
- * intent that this business does not match: TechnoSpirit sells remote
+ * intent that this business does not match: BITS sells remote
  * engineering across time zones, publishes no phone number, and keeps no
  * public premises. Marking it up as a local business would be asking Google to
  * rank it in a map pack it has no reason to appear in, on the strength of an
@@ -50,17 +50,19 @@ export const organization = {
   "@type": "Organization",
   "@id": ORG_ID,
   name: SITE_NAME,
-  legalName: "TechnoSpirit LLC",
+  legalName: "Business IT Services",
   url: `${SITE_ORIGIN}/`,
   logo: {
     "@type": "ImageObject",
-    url: `${SITE_ORIGIN}/images/logo-nav.png`,
-    width: 1200,
-    height: 469,
+    url: `${SITE_ORIGIN}/images/favicon-bits.png`,
+    width: 512,
+    height: 512,
   },
   image: `${SITE_ORIGIN}/images/og-technospirit.png`,
   description:
-    "TechnoSpirit is a technology company that builds websites, custom web software, AI automation, AI voice calling agents and digital growth systems for businesses operating across time zones.",
+    "BITS (Business IT Services) is a technology company that builds websites, custom web software, AI automation, AI voice calling agents and digital growth systems for businesses operating across time zones.",
+  telephone: "+1-609-233-3488",
+  email: "info@bitsnj.com",
   address: {
     "@type": "PostalAddress",
     streetAddress: "319 Upas Ave S",
@@ -176,7 +178,7 @@ export function serviceCatalog(groups) {
     "@context": "https://schema.org",
     "@type": "OfferCatalog",
     "@id": `${SITE_ORIGIN}/services#catalog`,
-    name: "TechnoSpirit services",
+    name: "BITS services",
     url: `${SITE_ORIGIN}/services`,
     provider: { "@id": ORG_ID },
     itemListElement: groups.map((group, i) => ({

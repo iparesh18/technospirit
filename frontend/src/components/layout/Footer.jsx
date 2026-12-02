@@ -134,7 +134,7 @@ function Wordmark({ lines, tone = "paper", stacked = false }) {
             // Faded rather than solid white: the mark sits under the aurora
             // and should read as a watermark pressed into the black, not as a
             // second headline competing with the contact block above it.
-            color={tone === "signal" ? "rgba(255,45,22,0.72)" : "rgba(255,255,255,0.72)"}
+            color={tone === "signal" ? "rgba(234,88,12,0.85)" : "rgba(26,115,194,0.9)"}
             fontFamily='"Archivo Variable", "Archivo", Helvetica, Arial, sans-serif'
             fontWeight={800}
             // A deliberately oversized nominal value: WarpText solves for
@@ -178,11 +178,9 @@ function Wordmark({ lines, tone = "paper", stacked = false }) {
 export default function Footer() {
   const year = new Date().getFullYear();
   /**
-   * The closing statement is a contact CTA — "Let's build what's next." plus a
-   * START A PROJECT button. Below the contact page itself it would be asking
-   * for the thing the visitor is already doing, and it would land a second,
-   * competing headline directly under the form. The rest of the footer (the
-   * link matrix, coverage, the wordmark) still closes the page.
+   * The closing statement — "Let's build what's next." — closes every page,
+   * /contact included. Only its START A PROJECT button is dropped there: on
+   * the contact page it would link to the page the visitor is already on.
    */
   const onContactPage = useLocation().pathname === "/contact";
 
@@ -217,21 +215,7 @@ export default function Footer() {
           through the seam rather than sitting on top of it */}
       <div className="absolute inset-x-0 top-0 z-10 h-px bg-signal/60" aria-hidden="true" />
 
-      {/* The footer has to open on ink, and on /contact the closing statement
-          that normally does that is deliberately absent — which would leave
-          the light plate as the first thing in the footer, butted straight
-          against the white section that ends that page. Two light grounds
-          meeting would erase the cut entirely and the footer would appear to
-          start at the wordmark.
-
-          So /contact gets the space back and nothing else in it. This is the
-          aurora's stage: the seam above, the light falling through it, and
-          the plate closing it off below. Elsewhere the closing statement is
-          already that black lead-in and this renders nothing. */}
-      {onContactPage && <div className="relative h-24 sm:h-32" aria-hidden="true" />}
-
       {/* ── closing statement ─────────────────────────────────────────── */}
-      {!onContactPage && (
       <div className="ts-shell relative pt-16 pb-12 sm:pt-20 sm:pb-14">
         <div className="ts-grid items-end">
           <div className="col-span-12 lg:col-span-8">
@@ -252,16 +236,17 @@ export default function Footer() {
             </p>
           </div>
 
-          <div className="col-span-12 mt-9 lg:col-span-4 lg:mt-0 lg:justify-self-end">
-            <Magnet padding={70} strength={4}>
-              <ActionLink to="/contact" tone="outline" className="w-full sm:w-auto">
-                START A PROJECT
-              </ActionLink>
-            </Magnet>
-          </div>
+          {!onContactPage && (
+            <div className="col-span-12 mt-9 lg:col-span-4 lg:mt-0 lg:justify-self-end">
+              <Magnet padding={70} strength={4}>
+                <ActionLink to="/contact" tone="outline" className="w-full sm:w-auto">
+                  START A PROJECT
+                </ActionLink>
+              </Magnet>
+            </div>
+          )}
         </div>
       </div>
-      )}
 
       {/* ── the plate: capabilities + contact + the mark ────────────────
           The one light band in a black footer, and the reason it exists is
@@ -353,11 +338,11 @@ export default function Footer() {
                     plate at the 768px breakpoint, where the column is at its
                     narrowest relative to this string. */}
                 <a
-                  href="mailto:technospiritllc@gmail.com"
+                  href="mailto:info@bitsnj.com"
                   data-cursor="open"
                   className="group/f relative inline-block min-w-0 break-all transition-colors duration-300 hover:text-ink"
                 >
-                  technospiritllc@gmail.com
+                  info@bitsnj.com
                   <span
                     aria-hidden="true"
                     className="absolute -bottom-0.5 left-0 h-px w-full origin-right scale-x-0 bg-signal transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/f:origin-left group-hover/f:scale-x-100"
@@ -367,11 +352,11 @@ export default function Footer() {
               <li className="flex items-baseline gap-3">
                 <span className="ts-label shrink-0 text-ash">PHONE</span>
                 <a
-                  href="tel:+919993043909"
+                  href="tel:+16092333488"
                   data-cursor="open"
                   className="group/f relative inline-block transition-colors duration-300 hover:text-ink"
                 >
-                  +91 99930 43909
+                  609-233-3488
                   <span
                     aria-hidden="true"
                     className="absolute -bottom-0.5 left-0 h-px w-full origin-right scale-x-0 bg-signal transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/f:origin-left group-hover/f:scale-x-100"
@@ -385,7 +370,7 @@ export default function Footer() {
                     italic by default in every browser, hence not-italic — the
                     footer's register is the same quiet sans as the rows above. */}
                 <address className="not-italic leading-relaxed">
-                  TechnoSpirit LLC
+                  BITS — Business IT Services
                   <br />
                   319 Upas Ave S
                   <br />
@@ -442,7 +427,7 @@ export default function Footer() {
                 edge flush to within 1px at every one.
 
                 Decorative on purpose: the wordmark below this band already
-                carries an sr-only "TechnoSpirit", and a screen reader should
+                carries an sr-only "BITS", and a screen reader should
                 not hear the brand twice in three seconds. Below the fold on
                 every page, and never the LCP element, so it loads lazily.
 
@@ -453,8 +438,7 @@ export default function Footer() {
               asset="footer"
               loading="lazy"
               decoding="async"
-              className="w-[14rem] sm:w-[16rem] md:w-full md:max-w-[19rem]"
-              markClassName="text-ink/70"
+              className="w-[14rem] text-ink sm:w-[16rem] md:w-full md:max-w-[19rem]"
             />
           </div>
         </Reveal>
@@ -473,21 +457,21 @@ export default function Footer() {
       <div className="relative px-3 pt-14 pb-8 sm:px-5 sm:pt-20 sm:pb-10">
         {/* one line, ≥640px */}
         <div className="hidden sm:block">
-          <Wordmark lines={["TECHNOSPIRIT"]} />
+          <Wordmark lines={["BUSINESS IT SERVICES"]} />
         </div>
 
         {/* two lines, <640px — twelve characters across 390px collapse into a
             grey stripe, so the word breaks and the width axis opens up */}
         <div className="block sm:hidden">
-          <Wordmark lines={["TECHNO", "SPIRIT"]} stacked />
+          <Wordmark lines={["BUSINESS", "IT SERVICES"]} stacked />
         </div>
       </div>
 
-      <span className="sr-only">TechnoSpirit</span>
+      <span className="sr-only">BITS — Business IT Services</span>
 
       {/* ── baseline ──────────────────────────────────────────────────── */}
       <div className="ts-shell relative flex flex-col gap-3 border-t border-white/16 py-5 sm:flex-row sm:items-center sm:justify-between">
-        <span className="ts-label text-white/40">© {year} TECHNOSPIRIT</span>
+        <span className="ts-label text-white/40">© {year} BITS — BUSINESS IT SERVICES</span>
         <span className="ts-label flex items-center text-white/40">
           <ScrambleText text="BUILT WITHOUT BORDERS" />
         </span>

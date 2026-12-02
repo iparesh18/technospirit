@@ -8,7 +8,7 @@ import { SystemLabel } from "@/components/ui/SystemLabel";
 import usePageMeta from "@/hooks/usePageMeta";
 import { siteGraph, webPage, breadcrumbList } from "@/lib/structuredData";
 
-const NAME = "Contact — TechnoSpirit";
+const NAME = "Contact — BITS";
 const DESCRIPTION =
   "Say the word. Three fields, one brief, and a reply from the people who would actually build it.";
 
@@ -190,7 +190,7 @@ export default function Contact() {
     <section
       ref={root}
       data-zone="paper"
-      aria-label="Contact TechnoSpirit"
+      aria-label="Contact BITS"
       className="ts-act-open relative overflow-hidden bg-white text-black"
     >
       <div className="ts-rules [--rule-count:3] md:[--rule-count:6]" aria-hidden="true">
@@ -211,7 +211,7 @@ export default function Contact() {
             <SystemLabel>CONTACT / START HERE</SystemLabel>
           </span>
           <span data-c-meta>
-            <SystemLabel className="hidden sm:inline-flex">TECHNOSPIRIT / GLOBAL</SystemLabel>
+            <SystemLabel className="hidden sm:inline-flex">BITS / GLOBAL</SystemLabel>
           </span>
         </div>
 
@@ -226,11 +226,9 @@ export default function Contact() {
             <span key={line} className="ts-mask block" aria-hidden="true">
               <span
                 data-c-word
-                className={`ts-display-tight block text-[clamp(2.4rem,8.2vw,7rem)] will-change-transform ${
-                  i === 1 ? "text-signal" : ""
-                }`}
+                className={`ts-display-tight block text-[clamp(2.4rem,8.2vw,7rem)] will-change-transform`}
               >
-                {line}
+                {i === 1 ? <span className="ts-highlight">{line}</span> : line}
               </span>
             </span>
           ))}

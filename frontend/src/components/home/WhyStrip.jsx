@@ -16,14 +16,14 @@ export default function WhyStrip() {
   return (
     <section
       data-zone="ink"
-      aria-label="Why TechnoSpirit"
+      aria-label="Why BITS"
       className="relative bg-black ts-act-sm text-white"
     >
       <div className="ts-shell">
         <div className="ts-grid items-end border-b border-white/16 pb-12">
           <div className="col-span-12 lg:col-span-8">
             <SystemLabel className="mb-8 text-white/50">
-              WHY TECHNOSPIRIT
+              WHY BITS
             </SystemLabel>
             <MaskText
               as="h2"

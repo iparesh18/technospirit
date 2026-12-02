@@ -149,7 +149,7 @@ export default function AiSystem() {
                 {reg.items.map((item) => (
                   <li
                     key={item}
-                    className="ts-label border border-white/20 px-3 py-2 text-white/70 transition-colors duration-300 hover:border-signal hover:bg-signal hover:text-white"
+                    className="ts-label border border-white/20 px-3 py-2 text-white/70 transition-colors duration-300 hover:border-orange-ink hover:bg-orange-ink hover:text-on-signal"
                   >
                     {item}
                   </li>

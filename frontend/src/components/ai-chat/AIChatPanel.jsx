@@ -22,10 +22,10 @@ import AIThinkingIndicator from "./AIThinkingIndicator";
 /** Four openings, matching the three service groups plus the thing most
  *  visitors are actually here to do. Shown only before the first message. */
 const QUICK_ACTIONS = [
-  { label: "Web", prompt: "What web services does TechnoSpirit offer?" },
-  { label: "AI", prompt: "What AI services does TechnoSpirit offer?" },
-  { label: "Growth", prompt: "What growth services does TechnoSpirit offer?" },
-  { label: "Work With Us", prompt: "How do I start a project with TechnoSpirit?" },
+  { label: "Web", prompt: "What web services does BITS offer?" },
+  { label: "AI", prompt: "What AI services does BITS offer?" },
+  { label: "Growth", prompt: "What growth services does BITS offer?" },
+  { label: "Work With Us", prompt: "How do I start a project with BITS?" },
 ];
 
 export default function AIChatPanel({ state, messages, thinking, onSend, onClose }) {
@@ -119,7 +119,7 @@ export default function AIChatPanel({ state, messages, thinking, onSend, onClose
         data-zone="ink"
         role="dialog"
         aria-modal="false"
-        aria-label="TechnoSpirit AI"
+        aria-label="BITS AI"
         /*
           Mute the site cursor inside the panel — the same escape hatch
           <HoverImageReveal> uses, for the same reason. The follower arms a
@@ -135,7 +135,7 @@ export default function AIChatPanel({ state, messages, thinking, onSend, onClose
         <header className="ts-ai-head">
           <div className="flex items-center gap-2.5">
             <LivingBlob size={26} />
-            <span className="ts-label text-white">TechnoSpirit AI</span>
+            <span className="ts-label text-white">BITS AI</span>
           </div>
           <button type="button" className="ts-ai-close" onClick={onClose} aria-label="Close chat">
             <X size={16} strokeWidth={2} aria-hidden="true" />
@@ -153,7 +153,7 @@ export default function AIChatPanel({ state, messages, thinking, onSend, onClose
         >
           <div className="ts-ai-msg ts-ai-msg--ai">
             <p className="ts-body text-[0.925rem] leading-[1.6] text-white/88">
-              Hi. I&rsquo;m TechnoSpirit AI.
+              Hi. I&rsquo;m BITS AI.
               <br />
               What would you like to know?
             </p>

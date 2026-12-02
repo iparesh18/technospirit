@@ -57,12 +57,6 @@ export default function WebSystem() {
           0.1,
         )
         .fromTo(
-          q("[data-node]"),
-          { scale: 0 },
-          { scale: 1, ease: "none", stagger: 0.35 },
-          0.14,
-        )
-        .fromTo(
           q("[data-row-text]"),
           { opacity: 0, x: -10 },
           { opacity: 1, x: 0, ease: "none", stagger: 0.35 },
@@ -129,11 +123,6 @@ export default function WebSystem() {
                       aria-hidden="true"
                       className="absolute top-[2.35rem] left-[-2rem] h-px w-8 origin-left bg-ink sm:left-[-3rem] sm:w-12"
                     />
-                    <span
-                      data-node
-                      aria-hidden="true"
-                      className="absolute top-[2.15rem] left-[-0.3rem] size-[7px] bg-signal"
-                    />
 
                     <div data-row-text>
                       <div className="flex items-baseline gap-4">
@@ -146,12 +135,9 @@ export default function WebSystem() {
                       </p>
 
                       {b.children && (
-                        <ul className="mt-4 flex flex-wrap gap-x-2 gap-y-2 pl-10">
+                        <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 pl-10">
                           {b.children.map((c) => (
-                            <li
-                              key={c}
-                              className="ts-label border border-hair px-2.5 py-1.5 text-ash transition-colors duration-300 hover:border-ink hover:text-ink"
-                            >
+                            <li key={c} className="ts-label text-ash">
                               {c}
                             </li>
                           ))}

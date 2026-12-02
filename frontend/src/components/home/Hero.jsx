@@ -110,7 +110,7 @@ export default function Hero() {
       ref={root}
       data-zone="paper"
       className="relative flex min-h-[86svh] flex-col justify-between overflow-hidden pt-[5.5rem] sm:pt-24 lg:min-h-[88svh]"
-      aria-label="TechnoSpirit — introduction"
+      aria-label="BITS — introduction"
     >
       {/* ── structural rules: the "black = structure" layer ───────────── */}
       <div className="ts-rules [--rule-count:4] md:[--rule-count:6]" aria-hidden="true">
@@ -163,9 +163,11 @@ export default function Hero() {
                 <span
                   data-hero-word
                   data-cursor-capsule={line.capsule}
-                  className="ts-display-tight block w-fit text-[clamp(3.2rem,21cqw,15rem)] text-ink will-change-transform"
+                  className="ts-display-tight block w-fit text-[clamp(3.2rem,21cqw,15rem)] text-strong-ink will-change-transform"
                 >
-                  {line.word}
+                  {/* brand blue, with the full stop in the orange accent */}
+                  {line.word.slice(0, -1)}
+                  <span className="text-orange">{line.word.slice(-1)}</span>
                 </span>
               </span>
             ))}
@@ -174,11 +176,11 @@ export default function Hero() {
             <span className="mt-5 flex items-center gap-4 sm:mt-7 sm:gap-6" aria-hidden="true">
               <span
                 data-hero-signal
-                className="h-[3px] w-[18vw] max-w-40 shrink-0 origin-left bg-signal"
+                className="h-[3px] w-[18vw] max-w-40 shrink-0 origin-left bg-orange"
               />
               <ProximityType
                 text="Without Borders."
-                className="ts-display-wide text-[clamp(0.95rem,2.6vw,2rem)] text-signal"
+                className="ts-display-wide text-[clamp(0.95rem,2.6vw,2rem)] ts-highlight"
                 wdth={[100, 125]}
                 wght={[700, 900]}
                 radius={280}
@@ -193,7 +195,7 @@ export default function Hero() {
           >
             <div data-hero-body className="border-t-2 border-ink pt-4">
               <p className="ts-body max-w-sm text-[0.98rem] text-ash sm:text-base">
-                TechnoSpirit engineers <span className="text-ink">websites</span>,{" "}
+                BITS engineers <span className="text-ink">websites</span>,{" "}
                 <span className="text-ink">AI systems</span> and{" "}
                 <span className="text-ink">growth infrastructure</span> for businesses,
                 teams and markets that don't sit in one place.
@@ -245,7 +247,7 @@ export default function Hero() {
 
       {/* ── bottom strip ──────────────────────────────────────────────── */}
       <div className="relative z-10 overflow-hidden border-t border-ink">
-        <div data-hero-strip className="bg-ink py-3.5 text-white" data-zone="ink">
+        <div data-hero-strip className="bg-black py-3.5 text-white" data-zone="ink">
           <Marquee
             items={MARQUEE_ITEMS}
             duration={44}

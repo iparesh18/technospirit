@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "note": "Verified facts only. Every value here was read out of the TechnoSpirit site source; nothing is invented. If a visitor asks for something not in this file, the assistant must say it does not have it and point at the contact details. Contact details are NOT stored here — they are injected from server environment at request time.",
+    "note": "Verified facts only. Every value here was read out of the BITS site source; nothing is invented. If a visitor asks for something not in this file, the assistant must say it does not have it and point at the contact details. Contact details are NOT stored here — they are injected from server environment at request time.",
     "sources": [
       "frontend/src/pages/Services.jsx",
       "frontend/src/pages/About.jsx",
@@ -16,7 +16,7 @@
   },
 
   "company": {
-    "name": "TechnoSpirit",
+    "name": "BITS (Business IT Services)",
     "what_we_are": "A technology company working across four disciplines that most businesses are forced to buy separately — engineering, design, AI and growth — and that only work properly when they are decided together.",
     "what_we_build": "The digital infrastructure businesses actually run on. Websites that carry the work. AI that removes the repetition. Growth systems that keep the pipeline full.",
     "mission": "Help businesses use genuinely powerful technology without inheriting unnecessary complexity.",
@@ -105,7 +105,7 @@
   ],
 
   "pages": [
-    { "path": "/", "purpose": "Home — what TechnoSpirit builds, across Web, AI and Growth." },
+    { "path": "/", "purpose": "Home — what BITS builds, across Web, AI and Growth." },
     { "path": "/about", "purpose": "The four disciplines, the mission and vision, and the five principles." },
     { "path": "/services", "purpose": "The full service index — Web, AI and Growth with every entry." },
     { "path": "/why-us", "purpose": "Eleven reasons to work with us, and the five things we refuse to do." },
@@ -114,7 +114,7 @@
   ],
 
   "not_known": {
-    "note": "TechnoSpirit has published nothing about the following. The assistant must never state, estimate, imply or illustrate a value for any of them. Direct the visitor to the contact details instead.",
+    "note": "BITS has published nothing about the following. The assistant must never state, estimate, imply or illustrate a value for any of them. Direct the visitor to the contact details instead.",
     "topics": [
       "pricing, rates, budgets, quotes, cost estimates or ranges",
       "packages, tiers, plans, retainers or discounts",

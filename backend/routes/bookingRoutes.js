@@ -29,7 +29,7 @@ const rules = [
     .normalizeEmail({ gmail_remove_dots: false }),
 
   /**
-   * The most important field on the form — TechnoSpirit calls this number.
+   * The most important field on the form — BITS calls this number.
    *
    * E.164: a leading +, a non-zero country digit, then 7 to 17 more. Deliberately
    * a shape check rather than a carrier lookup: a real per-country validator is a

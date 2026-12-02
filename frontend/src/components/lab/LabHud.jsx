@@ -72,7 +72,7 @@ export default function LabHud() {
         </span>
         <span ref={chapter} className="ts-lab-chapter ts-label text-white/55" />
         <span className="ts-lab-foot-right ts-label hidden sm:inline-flex">
-          TECHNOSPIRIT / LAB
+          BITS / LAB
         </span>
         <div className="ts-lab-rail">
           <span

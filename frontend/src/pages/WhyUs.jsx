@@ -5,10 +5,10 @@ import usePageMeta from "@/hooks/usePageMeta";
 import { siteGraph, webPage, breadcrumbList } from "@/lib/structuredData";
 
 // Title realigned to the nav label ("Why Us") and to the pattern every other
-// route uses. It read "Why TechnoSpirit", which was the one page whose title,
+// route uses. It read "Why BITS", which was the one page whose title,
 // nav anchor and URL slug all disagreed — and a sitelink label is chosen from
 // exactly that agreement.
-const NAME = "Why Us — TechnoSpirit";
+const NAME = "Why Us — BITS";
 const DESCRIPTION =
   "Custom engineering, AI-first development, interface quality, performance, scalability and long-term support — stated plainly, without invented proof.";
 
@@ -25,7 +25,7 @@ export default function WhyUs() {
     <>
       <PageOpener
         zone="ink"
-        kicker="WHY / TECHNOSPIRIT"
+        kicker="WHY / BITS"
         lines={["No claims", "we can't", "back up."]}
         lead="Most agency sites open with numbers nobody can verify. This one doesn't. What follows is what we actually do, how we work, and the things we refuse to do — all of it checkable against the work itself."
         register={["Engineering", "Interface", "Automation", "Support"]}

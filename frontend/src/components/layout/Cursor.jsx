@@ -56,8 +56,8 @@ const CAP_MAX = BOX_W - 24; // never let a long line reach the box edge
     on white paper; only reads where the capsule crosses a glyph. */
 const CAP_RING = 1.5;
 
-const SIGNAL = "#ff2d16";
-const INK = "#000000";
+const SIGNAL = "#c2410c";
+const INK = "#173b63";
 
 /** `inset()` window of w x h, centred in the box, with radius r. */
 function clipFor(w, h, r) {
@@ -378,14 +378,14 @@ export default function Cursor() {
           ref={face}
           className="absolute inset-0 flex items-center justify-center bg-signal will-change-[clip-path]"
         >
-          <span ref={labelWrap} className="ts-label absolute text-[0.6rem] text-white">
+          <span ref={labelWrap} className="ts-label absolute text-[0.6rem] text-on-signal">
             {label}
           </span>
           {/* The copy is hidden purely by riding below its own mask — no second
               opacity layer, which is what let a stale fade race the reveal and
               land the capsule on screen empty. */}
           <span className="ts-mask shrink-0">
-            <span ref={copy} className="ts-label block whitespace-nowrap text-[0.6rem] text-white" />
+            <span ref={copy} className="ts-label block whitespace-nowrap text-[0.6rem] text-paper" />
           </span>
         </div>
       </div>

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TECHNOSPIRIT AI — the assistant surface
+   BITS AI — the assistant surface
 
    Two different motion budgets live in this file, deliberately:
 
@@ -66,7 +66,7 @@
 }
 
 .ts-ai-launcher:focus-visible {
-    outline: 2px solid var(--color-signal);
+    outline: 2px solid var(--color-strong);
     outline-offset: 4px;
 }
 
@@ -182,8 +182,8 @@
       writes from useLauncherTheme. The transition is what keeps a boundary
       crossing reading as a fade rather than a swap.
     */
-    /* The brand red, straight off the design token — not a new value. */
-    color: var(--color-signal);
+    /* Strong-blue-ink: the text-safe brand blue at 10px. */
+    color: var(--color-strong-ink);
     /* Slightly stronger than the old near-black setting: #ff2d16 at 0.62 on
        white was thin at 10px, and the red has to carry on its own now that it
        no longer inverts to match the ground. */
@@ -198,16 +198,16 @@
 }
 
 /*
-  Red everywhere, white on red.
+  Brand blue everywhere, white on the navy closing band.
 
-  The circular text is TechnoSpirit red on white, on black, on grey — on every
+  The circular text is BITS red on white, on black, on grey — on every
   ordinary section. The single case where that fails is the site's one
   full-bleed red moment (<FinalCta>), where red on red would vanish; there, and
   only there, it goes white. This is no longer a light/dark rule: a black
   section still gets red text.
 */
 .ts-ai-launcher[data-launcher-theme="red"] .ts-ai-ring {
-    color: #ffffff;
+    color: var(--color-paper);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -232,7 +232,7 @@
 .ts-ai-scrim {
     position: absolute;
     inset: 0;
-    background: rgba(0, 0, 0, 0.55);
+    background: rgba(23, 59, 99, 0.45);
     opacity: 0;
     pointer-events: none;
 }
@@ -246,8 +246,9 @@
     height: min(600px, calc(100dvh - 7.5rem));
     display: flex;
     flex-direction: column;
-    background: #000;
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: var(--color-sky);
+    color: var(--color-ink);
+    border: 1px solid rgba(23, 59, 99, 0.16);
     pointer-events: auto;
     /* Scales out of the launcher it came from, not out of its own middle. */
     transform-origin: bottom right;
@@ -326,7 +327,7 @@
     justify-content: space-between;
     gap: 0.75rem;
     padding: 0.875rem 1rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    border-bottom: 1px solid rgba(23, 59, 99, 0.16);
     flex: 0 0 auto;
 }
 
@@ -335,7 +336,7 @@
     place-items: center;
     width: 2rem;
     height: 2rem;
-    color: rgba(255, 255, 255, 0.55);
+    color: rgba(23, 59, 99, 0.55);
     background: none;
     border: 1px solid transparent;
     cursor: pointer;
@@ -345,12 +346,12 @@
         transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 .ts-ai-close:hover {
-    color: #fff;
-    border-color: rgba(255, 255, 255, 0.28);
+    color: var(--color-ink);
+    border-color: rgba(23, 59, 99, 0.28);
 }
 .ts-ai-close:active { transform: scale(0.94); }
 .ts-ai-close:focus-visible {
-    outline: 2px solid var(--color-signal);
+    outline: 2px solid var(--color-strong);
     outline-offset: 2px;
 }
 
@@ -363,10 +364,10 @@
     flex-direction: column;
     gap: 1.125rem;
     scrollbar-width: thin;
-    scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+    scrollbar-color: rgba(23, 59, 99, 0.2) transparent;
 }
 .ts-ai-log::-webkit-scrollbar { width: 3px; }
-.ts-ai-log::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); }
+.ts-ai-log::-webkit-scrollbar-thumb { background: rgba(23, 59, 99, 0.2); }
 
 /* Editorial, not iMessage: the assistant is unboxed text, and only the
    visitor's own words get a container — so the transcript reads as a document
@@ -384,20 +385,20 @@
     align-self: flex-end;
     max-width: 85%;
     padding: 0.5rem 0.75rem;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    color: #fff;
+    border: 1px solid rgba(23, 59, 99, 0.18);
+    color: var(--color-ink);
 }
 
 .ts-ai-msg--ai {
     align-self: flex-start;
     max-width: 92%;
-    color: rgba(255, 255, 255, 0.88);
+    color: rgba(23, 59, 99, 0.88);
 }
 
 .ts-ai-msg--error {
     align-self: flex-start;
     max-width: 92%;
-    color: rgba(255, 255, 255, 0.7);
+    color: rgba(23, 59, 99, 0.7);
     border-left: 2px solid var(--color-signal);
     padding-left: 0.75rem;
 }
@@ -413,8 +414,8 @@
 
 .ts-ai-chip {
     padding: 0.4rem 0.7rem;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(23, 59, 99, 0.2);
+    color: rgba(23, 59, 99, 0.72);
     background: none;
     cursor: pointer;
     transition:
@@ -423,12 +424,12 @@
         transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 .ts-ai-chip:hover {
-    color: #fff;
-    border-color: rgba(255, 255, 255, 0.45);
+    color: var(--color-ink);
+    border-color: rgba(23, 59, 99, 0.45);
 }
 .ts-ai-chip:active { transform: scale(0.97); }
 .ts-ai-chip:focus-visible {
-    outline: 2px solid var(--color-signal);
+    outline: 2px solid var(--color-strong);
     outline-offset: 2px;
 }
 
@@ -467,7 +468,7 @@
     align-items: flex-end;
     gap: 0.5rem;
     padding: 0.75rem 0.75rem 0.75rem 1rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    border-top: 1px solid rgba(23, 59, 99, 0.16);
 }
 
 .ts-ai-input {
@@ -476,17 +477,17 @@
     border: 0;
     outline: none;
     background: none;
-    color: #fff;
+    color: var(--color-ink);
     max-height: 5.5rem;
     line-height: 1.45;
     padding: 0.375rem 0;
 }
-.ts-ai-input::placeholder { color: rgba(255, 255, 255, 0.35); }
+.ts-ai-input::placeholder { color: rgba(23, 59, 99, 0.35); }
 .ts-ai-input:focus-visible { outline: none; }
 /* The form owns the focus ring, so focus reads as "the composer is active"
    rather than outlining a borderless textarea. */
 .ts-ai-form:focus-within {
-    border-top-color: rgba(255, 255, 255, 0.4);
+    border-top-color: rgba(23, 59, 99, 0.4);
 }
 
 .ts-ai-send {
@@ -495,8 +496,8 @@
     width: 2.25rem;
     height: 2.25rem;
     flex: 0 0 auto;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    color: #fff;
+    border: 1px solid rgba(23, 59, 99, 0.22);
+    color: var(--color-ink);
     background: none;
     cursor: pointer;
     transition:
@@ -507,8 +508,9 @@
         transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 .ts-ai-send:not(:disabled):hover {
-    background: var(--color-signal);
-    border-color: var(--color-signal);
+    background: var(--color-orange-ink);
+    border-color: var(--color-orange-ink);
+    color: var(--color-on-signal);
 }
 .ts-ai-send:not(:disabled):active { transform: scale(0.94); }
 .ts-ai-send:disabled {
@@ -516,7 +518,7 @@
     cursor: not-allowed;
 }
 .ts-ai-send:focus-visible {
-    outline: 2px solid var(--color-signal);
+    outline: 2px solid var(--color-strong);
     outline-offset: 2px;
 }
 
@@ -590,9 +592,9 @@
     align-self: flex-start;
     margin: 0.15rem 0 0.35rem;
     padding: 0.7rem 0.95rem;
-    background: #ffffff;
-    color: #000000;
-    border: 1px solid #ffffff;
+    background: var(--color-strong-ink);
+    color: var(--color-paper);
+    border: 1px solid var(--color-strong-ink);
     text-decoration: none;
     transition:
         background-color 260ms cubic-bezier(0.16, 1, 0.3, 1),
@@ -601,9 +603,9 @@
 }
 .ts-ai-book:hover,
 .ts-ai-book:focus-visible {
-    background: var(--color-signal);
-    border-color: var(--color-signal);
-    color: #ffffff;
+    background: var(--color-orange-ink);
+    border-color: var(--color-orange-ink);
+    color: var(--color-on-signal);
 }
 .ts-ai-book svg {
     flex: 0 0 auto;

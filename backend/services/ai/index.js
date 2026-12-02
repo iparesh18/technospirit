@@ -6,7 +6,7 @@ import openrouterProvider from "./openrouter.js";
 /**
  * The provider line.
  *
- * Everything above this file — the system instruction, the TechnoSpirit
+ * Everything above this file — the system instruction, the BITS
  * knowledge base, history trimming, the length ceiling, the grounding and
  * refusal rules — is written once in services/chat/ and knows nothing about
  * which vendor answers. Everything below it is one vendor's SDK and nothing

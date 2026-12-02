@@ -21,7 +21,7 @@ function gmailComposeUrl({ email, name }) {
     view: "cm",
     fs: "1",
     to: email,
-    su: "Re: Your TechnoSpirit inquiry",
+    su: "Re: Your BITS inquiry",
     body: `Hi ${String(name || "").trim().split(/\s+/)[0] || "there"},\n\n`,
   });
   return `https://mail.google.com/mail/?${params}`;

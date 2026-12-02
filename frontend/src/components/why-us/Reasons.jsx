@@ -447,7 +447,7 @@ export default function Reasons() {
     <section
       ref={root}
       data-zone="paper"
-      aria-label="Why TechnoSpirit"
+      aria-label="Why BITS"
       className="ts-ledger-section relative overflow-hidden bg-white ts-act"
     >
       {/* Every class below describes the FLOWING ledger — the layout that

@@ -23,7 +23,7 @@ export default function Manifesto() {
   return (
     <section
       data-zone="ink"
-      aria-label="What TechnoSpirit stands for"
+      aria-label="What BITS stands for"
       className="relative overflow-hidden bg-black text-white"
     >
       {/* cursor-reactive field behind the structure (React Bits DotGrid, rebuilt) */}
@@ -84,7 +84,7 @@ export default function Manifesto() {
           text="ENGINEER — AUTOMATE — GROW — OPERATE"
           curve={100}
           speed={1.5}
-          textClassName="ts-display-tight fill-signal text-[78px]"
+          textClassName="ts-display-tight fill-strong-ink text-[78px]"
         />
         <div className="ts-shell flex items-center justify-between gap-6 pb-5">
           <SystemLabel className="text-white/40">WHAT WE DO</SystemLabel>

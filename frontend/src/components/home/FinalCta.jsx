@@ -39,29 +39,29 @@ export default function FinalCta() {
     <section
       ref={root}
       aria-label="Start a project"
-      // The one full-bleed red frame on the site. It declares "ink" not
+      // The one full-bleed navy frame on the site: the single dark beat. It declares "ink" not
       // because it is black but because that is what the fixed header should
       // become over it: a hard black bar on red, rather than the translucent
       // white one that the paper default produced (which washed out to pink).
       // Nothing inside this section reads the zone tokens — every colour here
       // is stated explicitly — so the attribute only steers the header.
       data-zone="ink"
-      className="relative overflow-hidden bg-signal text-black"
+      className="relative overflow-hidden bg-ink text-paper"
     >
       <div className="ts-shell ts-act">
-        <div className="flex items-center justify-between gap-6 border-b-2 border-black pb-5">
-          <span className="ts-label text-black/70">READY WHEN YOU ARE</span>
-          <span className="ts-label text-black/70">/ 09</span>
+        <div className="flex items-center justify-between gap-6 border-b-2 border-paper/25 pb-5">
+          <span className="ts-label text-paper/65">READY WHEN YOU ARE</span>
+          <span className="ts-label text-paper/65">/ 09</span>
         </div>
 
         <MaskText
           as="h2"
           lines={["Start", "something", "that scales."]}
-          className="ts-display-tight mt-9 text-[clamp(3rem,13vw,12rem)] text-black"
+          className="ts-display-tight mt-9 text-[clamp(3rem,13vw,12rem)] text-paper"
         />
 
-        <div className="mt-10 flex flex-col gap-8 border-t-2 border-black pt-8 lg:flex-row lg:items-end lg:justify-between">
-          <p className="ts-body max-w-md text-lg text-black/80 sm:text-xl">
+        <div className="mt-10 flex flex-col gap-8 border-t-2 border-paper/25 pt-8 lg:flex-row lg:items-end lg:justify-between">
+          <p className="ts-body max-w-md text-lg text-paper/80 sm:text-xl">
             Tell us the problem in plain language. We'll come back with the system that
             solves it, what it takes, and how long it runs.
           </p>
@@ -70,7 +70,7 @@ export default function FinalCta() {
           <Link
             to="/contact"
             data-cursor="start"
-            className="group/final flex items-center gap-8 self-start border-2 border-black bg-black px-8 py-6 text-white transition-colors duration-500 hover:bg-transparent hover:text-black sm:px-12 sm:py-8"
+            className="group/final flex items-center gap-8 self-start border-2 border-orange-ink bg-orange-ink px-8 py-6 text-paper transition-colors duration-500 hover:border-paper hover:bg-transparent hover:text-paper sm:px-12 sm:py-8"
           >
             <span className="ts-display-wide text-[clamp(1.1rem,2.6vw,1.9rem)]">
               START A PROJECT

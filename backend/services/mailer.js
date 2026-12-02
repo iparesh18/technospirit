@@ -72,7 +72,7 @@ async function send(message, { tag }) {
   }
 }
 
-const from = () => `"TechnoSpirit" <${env.mail.user}>`;
+const from = () => `"BITS" <${env.mail.user}>`;
 
 export function sendCustomerConfirmation(inquiry) {
   const { subject, html, text } = customerConfirmation(inquiry);
@@ -93,7 +93,7 @@ export function sendInternalNotification(inquiry) {
       text,
       /**
        * The whole point of the internal mail: pressing Reply in Gmail must
-       * address the visitor, not the TechnoSpirit account that sent it (which
+       * address the visitor, not the BITS account that sent it (which
        * is also the account receiving it — so without this, Reply would be a
        * mail to itself).
        */
