@@ -9,7 +9,8 @@ import Process from "@/components/home/Process";
 import WhyStrip from "@/components/home/WhyStrip";
 import FinalCta from "@/components/home/FinalCta";
 import usePageMeta from "@/hooks/usePageMeta";
-import { siteGraph, webPage } from "@/lib/structuredData";
+import { pageGraph } from "@/lib/structuredData";
+import { PAGES } from "@/content/site";
 
 /**
  * Module scope, not inline in the component: the graph is a constant, and
@@ -19,15 +20,7 @@ import { siteGraph, webPage } from "@/lib/structuredData";
  * The home page carries no BreadcrumbList — it *is* the root, and a
  * single-item breadcrumb describes nothing.
  */
-const JSON_LD = [
-  ...siteGraph,
-  webPage({
-    path: "/",
-    name: "BITS — Build. Automate. Scale. Without Borders.",
-    description:
-      "BITS (Business IT Services) engineers websites, AI automation and digital growth systems for businesses, teams and markets across time zones.",
-  }),
-];
+const JSON_LD = pageGraph("/");
 
 /**
  * Motion rhythm across the page:
@@ -36,12 +29,7 @@ const JSON_LD = [
  * WHY calm → CTA strong.
  */
 export default function Home() {
-  usePageMeta({
-    title: "BITS — Build. Automate. Scale. Without Borders.",
-    description:
-      "BITS (Business IT Services) engineers websites, AI automation and digital growth systems for businesses, teams and markets across time zones.",
-    jsonLd: JSON_LD,
-  });
+  usePageMeta({ ...PAGES["/"], jsonLd: JSON_LD });
 
   return (
     <>

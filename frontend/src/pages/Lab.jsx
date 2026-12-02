@@ -1,19 +1,7 @@
 import { lazy, Suspense } from "react";
 import usePageMeta from "@/hooks/usePageMeta";
-import { siteGraph, webPage, breadcrumbList } from "@/lib/structuredData";
-
-const NAME = "Lab — BITS";
-// The original read as pure atmosphere and never said whose lab it was or what
-// it was about, which left both a searcher and a language model with nothing to
-// attach it to. The register is unchanged; the subject is now stated.
-const DESCRIPTION =
-  "A scroll-controlled sequence from BITS: a closed system opens, the core lights, and the web, AI and automation running behind the interface become the point.";
-
-const JSON_LD = [
-  ...siteGraph,
-  webPage({ path: "/lab", name: NAME, description: DESCRIPTION, breadcrumb: true }),
-  breadcrumbList({ path: "/lab", name: "Lab" }),
-];
+import { pageGraph } from "@/lib/structuredData";
+import { PAGES } from "@/content/site";
 import useCapabilityDevice from "@/components/capabilities/useCapabilityDevice";
 import LabRestricted from "@/components/lab/LabRestricted";
 
@@ -39,8 +27,11 @@ import LabRestricted from "@/components/lab/LabRestricted";
  */
 const LabExperience = lazy(() => import("@/components/lab/LabExperience"));
 
+/** Same graph the build writes into the static HTML for this route. */
+const JSON_LD = pageGraph("/lab");
+
 export default function Lab() {
-  usePageMeta({ title: NAME, description: DESCRIPTION, jsonLd: JSON_LD });
+  usePageMeta({ ...PAGES["/lab"], jsonLd: JSON_LD });
 
   const capable = useCapabilityDevice();
 

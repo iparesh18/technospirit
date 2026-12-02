@@ -2,24 +2,18 @@ import PageOpener from "@/components/layout/PageOpener";
 import Reasons from "@/components/why-us/Reasons";
 import NoList from "@/components/why-us/NoList";
 import usePageMeta from "@/hooks/usePageMeta";
-import { siteGraph, webPage, breadcrumbList } from "@/lib/structuredData";
+import { pageGraph } from "@/lib/structuredData";
+import { PAGES } from "@/content/site";
 
-// Title realigned to the nav label ("Why Us") and to the pattern every other
-// route uses. It read "Why BITS", which was the one page whose title,
-// nav anchor and URL slug all disagreed — and a sitelink label is chosen from
-// exactly that agreement.
-const NAME = "Why Us — BITS";
-const DESCRIPTION =
-  "Custom engineering, AI-first development, interface quality, performance, scalability and long-term support — stated plainly, without invented proof.";
+// The title (src/content/site.js) starts with the nav label, "Why Us", like
+// every other route: a sitelink label is chosen from the agreement between
+// title, nav anchor and URL slug.
 
-const JSON_LD = [
-  ...siteGraph,
-  webPage({ path: "/why-us", name: NAME, description: DESCRIPTION, breadcrumb: true }),
-  breadcrumbList({ path: "/why-us", name: "Why Us" }),
-];
+/** Same graph the build writes into the static HTML for this route. */
+const JSON_LD = pageGraph("/why-us");
 
 export default function WhyUs() {
-  usePageMeta({ title: NAME, description: DESCRIPTION, jsonLd: JSON_LD });
+  usePageMeta({ ...PAGES["/why-us"], jsonLd: JSON_LD });
 
   return (
     <>

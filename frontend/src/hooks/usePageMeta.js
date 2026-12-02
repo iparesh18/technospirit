@@ -1,20 +1,14 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { trackPageView } from "@/lib/analytics";
+import { SITE_ORIGIN, SITE_NAME, DEFAULT_SHARE_IMAGE } from "@/content/site";
 
 /**
- * The canonical production origin: https, no www, no trailing slash.
- *
- * Every absolute URL the site emits — canonical, og:url, sitemap entries,
- * JSON-LD @id values — is built from this one constant, so the three can never
- * disagree with each other. That agreement is the whole point: Google treats a
- * canonical that contradicts the sitemap as a reason to distrust both.
+ * Site identity lives in src/content/site.js — one constant for every absolute
+ * URL the site emits (canonical, og:url, sitemap, JSON-LD @id values), shared
+ * with the build-time SEO step. Re-exported here for existing imports.
  */
-export const SITE_ORIGIN = "https://technospirit.tech";
-export const SITE_NAME = "BITS";
-
-/** Share card used when a route does not name its own. 1200x630. */
-export const DEFAULT_SHARE_IMAGE = `${SITE_ORIGIN}/images/og-technospirit.png`;
+export { SITE_ORIGIN, SITE_NAME, DEFAULT_SHARE_IMAGE };
 
 /**
  * Marks the head elements this hook owns.

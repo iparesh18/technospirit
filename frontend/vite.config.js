@@ -2,9 +2,12 @@ import { fileURLToPath } from "url"
 import { defineConfig } from "vite"
 import react from "@vitejs/plugin-react"
 import tailwindcss from "@tailwindcss/vite"
+import seoPages from "./scripts/seo-pages.mjs"
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  // seoPages: per-route static HTML, sitemap, robots and llms.txt after the
+  // bundle is written. See scripts/seo-pages.mjs.
+  plugins: [react(), tailwindcss(), seoPages()],
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),

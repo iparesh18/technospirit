@@ -1,16 +1,7 @@
 import { lazy, Suspense } from "react";
 import usePageMeta from "@/hooks/usePageMeta";
-import { siteGraph, webPage, breadcrumbList } from "@/lib/structuredData";
-
-const NAME = "Capabilities — BITS";
-const DESCRIPTION =
-  "Human intent and machine precision, meeting at a point. A scroll-controlled study of what BITS builds and the engineering under the surface.";
-
-const JSON_LD = [
-  ...siteGraph,
-  webPage({ path: "/capabilities", name: NAME, description: DESCRIPTION, breadcrumb: true }),
-  breadcrumbList({ path: "/capabilities", name: "Capabilities" }),
-];
+import { pageGraph } from "@/lib/structuredData";
+import { PAGES } from "@/content/site";
 import useCapabilityDevice from "@/components/capabilities/useCapabilityDevice";
 import CapabilitiesRestricted from "@/components/capabilities/CapabilitiesRestricted";
 
@@ -35,8 +26,11 @@ const CapabilitiesExperience = lazy(
   () => import("@/components/capabilities/CapabilitiesExperience"),
 );
 
+/** Same graph the build writes into the static HTML for this route. */
+const JSON_LD = pageGraph("/capabilities");
+
 export default function Capabilities() {
-  usePageMeta({ title: NAME, description: DESCRIPTION, jsonLd: JSON_LD });
+  usePageMeta({ ...PAGES["/capabilities"], jsonLd: JSON_LD });
 
   const capable = useCapabilityDevice();
 

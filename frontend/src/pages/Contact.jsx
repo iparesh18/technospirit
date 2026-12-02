@@ -6,20 +6,10 @@ import ContactForm from "@/components/contact/ContactForm";
 import BookCallCta from "@/components/contact/BookCallCta";
 import { SystemLabel } from "@/components/ui/SystemLabel";
 import usePageMeta from "@/hooks/usePageMeta";
-import { siteGraph, webPage, breadcrumbList } from "@/lib/structuredData";
+import { pageGraph } from "@/lib/structuredData";
+import { PAGES } from "@/content/site";
 
-const NAME = "Contact — BITS";
-const DESCRIPTION =
-  "Say the word. Three fields, one brief, and a reply from the people who would actually build it.";
 
-const JSON_LD = [
-  ...siteGraph,
-  {
-    ...webPage({ path: "/contact", name: NAME, description: DESCRIPTION, breadcrumb: true }),
-    "@type": "ContactPage",
-  },
-  breadcrumbList({ path: "/contact", name: "Contact" }),
-];
 
 /**
  * The booking popup is a dynamic import behind the button, for the same reason
@@ -65,8 +55,11 @@ const INTENTS = [
   { key: "else", word: "Something else", src: "/intent/img5.avif" },
 ];
 
+/** Same graph the build writes into the static HTML for this route. */
+const JSON_LD = pageGraph("/contact");
+
 export default function Contact() {
-  usePageMeta({ title: NAME, description: DESCRIPTION, jsonLd: JSON_LD });
+  usePageMeta({ ...PAGES["/contact"], jsonLd: JSON_LD });
 
   const root = useRef(null);
 

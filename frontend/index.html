@@ -7,57 +7,58 @@
     <link rel="icon" type="image/svg+xml" href="/images/favicon-bits.svg" />
     <link rel="icon" type="image/png" href="/images/favicon-bits.png" />
     <link rel="apple-touch-icon" href="/images/favicon-bits.png" />
-    <title>BITS — Build. Automate. Scale. Without Borders.</title>
+    <!--
+      Everything between the seo markers is REPLACED PER ROUTE at build time by
+      scripts/seo-pages.mjs (title, description, robots, canonical, Open Graph,
+      Twitter, JSON-LD), from src/content/site.js. What is written here is only
+      what the dev server shows. usePageMeta keeps the same tags in step on
+      client-side navigation.
+    -->
+    <!-- seo:start -->
+    <title>BITS (Business IT Services) — Websites, AI &amp; Growth Systems</title>
     <meta
       name="description"
-      content="BITS (Business IT Services) engineers websites, AI automation and digital growth systems for businesses, teams and markets across time zones."
+      content="BITS (Business IT Services) builds websites, custom web software, AI voice agents, chatbots and digital growth systems for businesses across time zones. Based in New Jersey."
     />
-
-    <!--
-      STATIC FALLBACK CARD — deliberately duplicated by usePageMeta at runtime.
-
-      Every tag below is rewritten per route once React mounts, so on a real
-      browser these values are only ever the first frame. They exist for the
-      clients that never get to that frame: Facebook, LinkedIn, WhatsApp,
-      Slack and iMessage scrape the served HTML and do not execute JavaScript,
-      so for them this shell IS the page — at every URL on the site.
-
-      Without these, a link pasted into any of them renders as a bare grey
-      box. With them it renders the site-level card, which is right for the
-      home page and honest everywhere else. It is not a substitute for
-      prerendering; it is the floor beneath it.
-
-      Google is not the audience here: it renders JS before indexing and reads
-      the head as it stands after the render pass, so it sees the per-route
-      tags rather than these.
-    -->
-    <link rel="canonical" href="https://technospirit.tech/" />
     <meta
       name="robots"
       content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
     />
-
+    <link rel="canonical" href="https://bitsnj.com/" />
     <meta property="og:site_name" content="BITS" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:url" content="https://technospirit.tech/" />
-    <meta property="og:title" content="BITS — Build. Automate. Scale. Without Borders." />
+    <meta property="og:url" content="https://bitsnj.com/" />
+    <meta property="og:title" content="BITS (Business IT Services) — Websites, AI &amp; Growth Systems" />
     <meta
       property="og:description"
-      content="BITS (Business IT Services) engineers websites, AI automation and digital growth systems for businesses, teams and markets across time zones."
+      content="BITS (Business IT Services) builds websites, custom web software, AI voice agents, chatbots and digital growth systems for businesses across time zones. Based in New Jersey."
     />
-    <meta property="og:image" content="https://technospirit.tech/images/og-technospirit.png" />
+    <meta property="og:image" content="https://bitsnj.com/images/og-bits.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="BITS — Build. Automate. Scale. Without Borders." />
-
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="BITS — Build. Automate. Scale. Without Borders." />
-    <meta
-      name="twitter:description"
-      content="BITS (Business IT Services) engineers websites, AI automation and digital growth systems for businesses, teams and markets across time zones."
-    />
-    <meta name="twitter:image" content="https://technospirit.tech/images/og-technospirit.png" />
+    <meta name="twitter:image" content="https://bitsnj.com/images/og-bits.png" />
+    <!-- seo:end -->
+
+    <!--
+      The static page body. The build puts each route's real copy inside
+      #root so crawlers that do not run JavaScript can read it. React replaces
+      it on first render; until then it is hidden from JavaScript visitors so
+      they never see an unstyled flash. Without JavaScript it stays readable.
+    -->
+    <script>document.documentElement.classList.add("bits-js");</script>
+    <style>
+      .bits-js .bits-static { display: none; }
+      .bits-static { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem; font: 16px/1.6 system-ui, sans-serif; color: #173b63; }
+      .bits-static a { color: #1a73c2; }
+      .bits-static h1 { font-size: 2rem; line-height: 1.15; margin: 1.5rem 0 0.75rem; }
+      .bits-static h2 { font-size: 1.35rem; margin: 2rem 0 0.5rem; }
+      .bits-static h3 { font-size: 1.05rem; margin: 1.1rem 0 0.25rem; }
+      .bits-static p, .bits-static address { margin: 0.4rem 0; font-style: normal; }
+      .bits-static ul { padding-left: 1.25rem; list-style: disc; }
+      .bits-static nav ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; padding: 0; list-style: none; }
+    </style>
 
     <!-- Fonts are self-hosted via @fontsource-variable (imported in index.css),
          so there is no third-party request on the critical path. -->

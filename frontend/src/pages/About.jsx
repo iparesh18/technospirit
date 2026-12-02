@@ -3,20 +3,14 @@ import Disciplines from "@/components/about/Disciplines";
 import MissionVision from "@/components/about/MissionVision";
 import Principles from "@/components/about/Principles";
 import usePageMeta from "@/hooks/usePageMeta";
-import { siteGraph, webPage, breadcrumbList } from "@/lib/structuredData";
+import { pageGraph } from "@/lib/structuredData";
+import { PAGES } from "@/content/site";
 
-const NAME = "About — BITS";
-const DESCRIPTION =
-  "BITS works across four disciplines businesses are usually forced to buy separately: technology, design, AI and growth.";
-
-const JSON_LD = [
-  ...siteGraph,
-  webPage({ path: "/about", name: NAME, description: DESCRIPTION, breadcrumb: true }),
-  breadcrumbList({ path: "/about", name: "About" }),
-];
+/** Same graph the build writes into the static HTML for this route. */
+const JSON_LD = pageGraph("/about");
 
 export default function About() {
-  usePageMeta({ title: NAME, description: DESCRIPTION, jsonLd: JSON_LD });
+  usePageMeta({ ...PAGES["/about"], jsonLd: JSON_LD });
 
   return (
     <>
