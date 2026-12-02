@@ -133,13 +133,15 @@ export default function CurvedMarquee({
           preserveAspectRatio="slice", which sheared the tops off the letters
           at every width but one. */}
       <svg
-        viewBox="0 0 1440 176"
+        viewBox="0 0 1440 190"
         preserveAspectRatio="xMidYMid meet"
         className="block h-auto w-full"
         style={{ visibility: ready ? "visible" : "hidden" }}
       >
         <defs>
-          <path id={pathId} d={`M-160,88 Q720,${88 + curve} 1600,88`} fill="none" />
+          {/* Baseline at 104 with a 190-high box: room for 120-unit type
+              (the Manifesto ribbon) without clipping cap tops at the ends. */}
+          <path id={pathId} d={`M-160,104 Q720,${104 + curve} 1600,104`} fill="none" />
         </defs>
 
         {/* hidden ruler — same class list, so it measures the real type */}

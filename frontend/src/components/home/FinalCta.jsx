@@ -50,8 +50,8 @@ export default function FinalCta() {
     >
       <div className="ts-shell ts-act">
         <div className="flex items-center justify-between gap-6 border-b-2 border-paper/25 pb-5">
-          <span className="ts-label text-paper/65">READY WHEN YOU ARE</span>
-          <span className="ts-label text-paper/65">/ 09</span>
+          <span className="ts-label text-paper">READY WHEN YOU ARE</span>
+          <span className="ts-label text-paper">/ 09</span>
         </div>
 
         <MaskText
@@ -61,7 +61,7 @@ export default function FinalCta() {
         />
 
         <div className="mt-10 flex flex-col gap-8 border-t-2 border-paper/25 pt-8 lg:flex-row lg:items-end lg:justify-between">
-          <p className="ts-body max-w-md text-lg text-paper/80 sm:text-xl">
+          <p className="ts-body max-w-md text-lg text-paper sm:text-xl">
             Tell us the problem in plain language. We'll come back with the system that
             solves it, what it takes, and how long it runs.
           </p>

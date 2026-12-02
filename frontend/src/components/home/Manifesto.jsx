@@ -22,30 +22,32 @@ const PILLARS = [
 export default function Manifesto() {
   return (
     <section
-      data-zone="ink"
+      data-zone="paper"
       aria-label="What BITS stands for"
-      className="relative overflow-hidden bg-black text-white"
+      className="relative overflow-hidden bg-white text-ink"
     >
+      {/* Plain white ground (client feedback, 2026-12-02): the ice blue made
+          the copy here hard to read. Paper zone, solid navy and slate type. */}
       {/* cursor-reactive field behind the structure (React Bits DotGrid, rebuilt) */}
       <SignalField proximity={210} gap={38} dot={3} />
 
-      {/* structural rules carried through onto black */}
+      {/* structural rules */}
       <div className="ts-rules [--rule-count:3] lg:[--rule-count:6]" aria-hidden="true">
         {Array.from({ length: 6 }).map((_, i) => (
           <div
             key={i}
-            className={`h-full border-r border-white/[0.07] ${i > 2 ? "hidden lg:block" : ""}`}
+            className={`h-full border-r border-hair ${i > 2 ? "hidden lg:block" : ""}`}
           />
         ))}
       </div>
 
       <div className="ts-shell ts-act relative">
         <div className="ts-grid">
-          <div className="col-span-12 mb-9 flex items-center justify-between gap-6 border-b border-white/16 pb-5">
-            <SystemLabel className="text-white/50">
+          <div className="col-span-12 mb-9 flex items-center justify-between gap-6 border-b border-hair pb-5">
+            <SystemLabel className="text-sub">
               WHAT WE STAND FOR
             </SystemLabel>
-            <SystemLabel className="hidden text-white/40 sm:inline-flex">
+            <SystemLabel className="hidden text-sub sm:inline-flex">
               DIGITAL INFRASTRUCTURE
             </SystemLabel>
           </div>
@@ -53,7 +55,7 @@ export default function Manifesto() {
           <div className="col-span-12 lg:col-span-10">
             <ScrubWords
               as="h2"
-              className="ts-display text-[clamp(1.75rem,5.4vw,4.6rem)] leading-[1.02] text-white"
+              className="ts-display text-[clamp(1.75rem,5.4vw,4.6rem)] leading-[1.02] text-ink"
               text="We build the digital infrastructure businesses actually run on. Websites that carry the work. AI that removes the repetition. Growth systems that keep the pipeline full."
               accent={["ai", "growth", "websites"]}
               from={0.14}
@@ -62,33 +64,33 @@ export default function Manifesto() {
         </div>
 
         {/* three pillars, hairline-separated — no cards, no boxes */}
-        <Reveal className="mt-12 grid gap-px border-t border-white/16 sm:mt-16 md:grid-cols-3" staggerChildren y={18}>
+        <Reveal className="mt-12 grid gap-px border-t border-hair sm:mt-16 md:grid-cols-3" staggerChildren y={18}>
           {PILLARS.map((p) => (
-            <div key={p.id} className="border-b border-white/16 py-6 md:border-b-0 md:pr-10">
+            <div key={p.id} className="border-b border-hair py-6 md:border-b-0 md:pr-10">
               <div className="ts-label mb-5 flex items-center gap-2.5 text-signal">
                 <span className="size-1.5 bg-signal" aria-hidden="true" />
                 {p.id}
               </div>
-              <p className="ts-body max-w-xs text-[0.98rem] text-white/65">{p.body}</p>
+              <p className="ts-body max-w-xs text-[1.05rem] text-sub">{p.body}</p>
             </div>
           ))}
         </Reveal>
       </div>
 
       {/* ── transition into the horizontal act ─────────────────────────
-          A curved ribbon of red type on black. It is the join between the
+          A curved ribbon of brand-blue type on white. It is the join between the
           calm manifesto and the loudest section on the page, and it doubles
           as the section label so the handoff carries information. */}
-      <div className="relative border-t border-white/16 bg-black">
+      <div className="relative border-t border-hair bg-white">
         <CurvedMarquee
           text="ENGINEER — AUTOMATE — GROW — OPERATE"
           curve={100}
           speed={1.5}
-          textClassName="ts-display-tight fill-strong-ink text-[78px]"
+          textClassName="ts-display-tight fill-strong-ink text-[120px]"
         />
         <div className="ts-shell flex items-center justify-between gap-6 pb-5">
-          <SystemLabel className="text-white/40">WHAT WE DO</SystemLabel>
-          <SystemLabel className="hidden text-white/30 sm:inline-flex">
+          <SystemLabel className="text-sub">WHAT WE DO</SystemLabel>
+          <SystemLabel className="hidden text-sub sm:inline-flex">
             SCROLL
           </SystemLabel>
         </div>

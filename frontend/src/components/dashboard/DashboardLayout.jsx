@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
  * The dashboard chrome.
  *
  * Same identity as the public site — Archivo, JetBrains Mono microcopy, zero
- * radius, hard rules, black/white/red — but deliberately NOT the same
+ * radius, hairline rules, the BITS light palette — but deliberately NOT the same
  * behaviour. No GSAP, no Lenis, no cursor follower, no route wipe. Nothing
  * here animates on a scroll frame. An operator opening this forty times a day
  * wants it to be instant and legible; the expressive layer belongs on the
@@ -77,9 +77,9 @@ export default function DashboardLayout() {
   );
 
   return (
-    // data-zone="ink" re-points the shadcn/border token contract for the whole
-    // subtree, the same mechanism the public site's black sections use.
-    <div className="ts-dash" data-zone="ink">
+    // data-zone="paper": the light BITS ground; colours come from the --d-*
+    // tokens in styles/dashboard.css.
+    <div className="ts-dash" data-zone="paper">
       {/* ── top bar ─────────────────────────────────────────────────── */}
       <header className="ts-dash-topbar">
         <button

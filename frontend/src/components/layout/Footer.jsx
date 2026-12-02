@@ -302,7 +302,7 @@ export default function Footer() {
                   <Link
                     to={link.to}
                     data-cursor="open"
-                    className="group/f relative inline-block text-[0.95rem] text-ink/70 transition-colors duration-300 hover:text-ink"
+                    className="group/f relative inline-block text-[0.95rem] text-sub transition-colors duration-300 hover:text-ink"
                   >
                     {link.name}
                     <span
@@ -329,7 +329,7 @@ export default function Footer() {
                 every one of them rather than trading contrast for it. The
                 label/value hierarchy was never carried by those 5% of opacity
                 anyway; it is mono-uppercase against sans, which is untouched. */}
-            <ul className="space-y-3 text-[0.95rem] text-ink/70">
+            <ul className="space-y-3 text-[0.95rem] text-sub">
               <li className="flex items-baseline gap-3">
                 <span className="ts-label shrink-0 text-ash">EMAIL</span>
                 {/* min-w-0 so the address can shrink inside the flex row

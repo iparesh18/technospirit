@@ -2,8 +2,11 @@
    ADMIN DASHBOARD
    ==========================================================================
    Same identity as the public site — Archivo, JetBrains Mono microcopy, zero
-   radius, hard rules, BLACK / WHITE / RED — at the density of a tool rather
-   than a landing page.
+   radius, hairline rules — in the BITS light theme (2026-12-02): white work
+   surfaces on a pale page, navy type, solid slate sub-text (never faded
+   white), brand blue for primary actions and "where am I", and orange kept for
+   the one meaning it has here: "new / needs attention". Every colour comes
+   from the --d-* tokens below.
 
    Kept out of index.css on purpose: that file is the *site's* design system,
    and this is a separate surface with a different job. It is imported from
@@ -25,10 +28,29 @@
    collision that broke /contact came from skipping exactly that check.
    ========================================================================== */
 
+/* ── tokens ──────────────────────────────────────────────────────────────── */
+.ts-dash,
+.ts-dash-boot,
+.ts-login {
+    --d-page: #f5f8fc;          /* page ground — a breath of ice under white surfaces */
+    --d-surface: #ffffff;       /* top bar, sidebar, tiles, detail pane */
+    --d-text: #173b63;          /* navy — names, values, headings */
+    --d-sub: #2f3a4a;           /* dark slate — body / secondary copy (11:1) */
+    --d-faint: #5c6573;         /* meta labels, timestamps (5.9:1) — the floor */
+    --d-line: #e1e9f2;          /* hairlines */
+    --d-line-strong: #c5d4e5;   /* control borders */
+    --d-hover: #f1f6fc;         /* row / control hover */
+    --d-select: #e8f1fb;        /* selected row */
+    --d-accent: #1a73c2;        /* brand blue — primary actions, active nav */
+    --d-signal: #c2410c;        /* orange-ink — "new", today; text-safe and white-label-safe */
+    --d-error: #c81e1e;
+    --d-ok: #15803d;
+}
+
 .ts-dash {
     min-height: 100dvh;
-    background: var(--color-ink);
-    color: var(--color-paper);
+    background: var(--d-page);
+    color: var(--d-text);
     display: flex;
     flex-direction: column;
 }
@@ -39,8 +61,8 @@
     min-height: 100dvh;
     display: grid;
     place-items: center;
-    background: var(--color-ink);
-    color: var(--color-ash-dim);
+    background: var(--d-page);
+    color: var(--d-faint);
 }
 
 /* ── top bar ───────────────────────────────────────────────────────────── */
@@ -53,8 +75,8 @@
     gap: 1rem;
     height: 3.75rem;
     padding-inline: clamp(1rem, 2.5vw, 1.75rem);
-    background: var(--color-ink);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    background: var(--d-surface);
+    border-bottom: 1px solid var(--d-line);
 }
 
 .ts-dash-mark {
@@ -66,14 +88,14 @@
     font-stretch: 112%;
     letter-spacing: -0.01em;
     font-size: 0.95rem;
-    color: var(--color-paper);
+    color: var(--d-text);
     white-space: nowrap;
 }
 .ts-dash-mark-sub {
     font-family: var(--font-mono);
     font-size: 0.62rem;
     letter-spacing: 0.18em;
-    color: var(--color-signal);
+    color: var(--d-signal);
 }
 
 .ts-dash-who {
@@ -84,7 +106,7 @@
     min-width: 0;
 }
 .ts-dash-who-email {
-    color: var(--color-ash-dim);
+    color: var(--d-faint);
     max-width: 16rem;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -97,9 +119,9 @@
     align-items: center;
     gap: 0.5rem;
     padding: 0.5rem 0.85rem;
-    border: 1px solid rgba(255, 255, 255, 0.26);
+    border: 1px solid var(--d-line-strong);
     background: transparent;
-    color: var(--color-paper);
+    color: var(--d-text);
     font-family: var(--font-mono);
     font-size: 0.68rem;
     letter-spacing: 0.14em;
@@ -111,8 +133,9 @@
 }
 .ts-dash-signout:hover,
 .ts-dash-side-signout:hover {
-    background: var(--color-signal);
-    border-color: var(--color-signal);
+    background: var(--d-signal);
+    border-color: var(--d-signal);
+    color: #ffffff;
 }
 
 .ts-dash-burger {
@@ -122,14 +145,14 @@
     width: 2.25rem;
     height: 2.25rem;
     margin-left: -0.4rem;
-    border: 1px solid rgba(255, 255, 255, 0.26);
+    border: 1px solid var(--d-line-strong);
     background: transparent;
-    color: var(--color-paper);
+    color: var(--d-text);
     cursor: pointer;
     transition: background-color 160ms linear;
 }
 .ts-dash-burger:hover {
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--d-select);
 }
 
 /* ── body: sidebar + work surface ──────────────────────────────────────── */
@@ -146,8 +169,8 @@
     top: 3.75rem;
     align-self: start;
     height: calc(100dvh - 3.75rem);
-    border-right: 1px solid rgba(255, 255, 255, 0.16);
-    background: var(--color-ink);
+    border-right: 1px solid var(--d-line);
+    background: var(--d-surface);
 }
 .ts-dash-side-inner {
     display: flex;
@@ -169,7 +192,7 @@
     align-items: center;
     gap: 0.75rem;
     padding: 0.85rem clamp(1rem, 2vw, 1.5rem);
-    color: var(--color-ash-dim);
+    color: var(--d-faint);
     font-family: var(--font-display);
     font-stretch: 108%;
     font-weight: 600;
@@ -179,24 +202,24 @@
         background-color 160ms linear;
 }
 .ts-dash-link:hover {
-    color: var(--color-paper);
-    background: rgba(255, 255, 255, 0.05);
+    color: var(--d-text);
+    background: var(--d-hover);
 }
-/* The active rule is red on the leading edge — the public nav's underline
-   grammar, turned 90 degrees for a vertical list. */
+/* The active rule is brand blue on the leading edge — the public nav's
+   underline grammar, turned 90 degrees for a vertical list. */
 .ts-dash-link::before {
     content: "";
     position: absolute;
     inset-block: 0;
     left: 0;
     width: 3px;
-    background: var(--color-signal);
+    background: var(--d-accent);
     transform: scaleY(0);
     transition: transform 180ms var(--ease-out-expo);
 }
 .ts-dash-link.is-active {
-    color: var(--color-paper);
-    background: rgba(255, 255, 255, 0.05);
+    color: var(--d-accent);
+    background: var(--d-select);
 }
 .ts-dash-link.is-active::before {
     transform: scaleY(1);
@@ -210,7 +233,7 @@
     font-family: var(--font-mono);
     font-size: 0.6rem;
     letter-spacing: 0.16em;
-    color: var(--color-signal);
+    color: var(--d-signal);
     opacity: 0;
     transition: opacity 160ms linear;
 }
@@ -224,15 +247,15 @@
     flex-direction: column;
     gap: 0.55rem;
     padding: 1.25rem clamp(1rem, 2vw, 1.5rem) 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    border-top: 1px solid var(--d-line);
 }
 .ts-dash-soon-head {
-    color: var(--color-ash-dim);
+    color: var(--d-faint);
 }
 /* Named as the roadmap it is. Disabled links for modules that do not exist
    would be the fabricated-proof problem in a new place. */
 .ts-dash-soon {
-    color: #5c5c5c;
+    color: var(--d-faint);
     line-height: 1.7;
     text-transform: none;
     letter-spacing: 0.04em;
@@ -248,7 +271,7 @@
     position: fixed;
     inset: 0;
     z-index: 30;
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(23, 59, 99, 0.28);
     border: 0;
     cursor: pointer;
 }
@@ -270,27 +293,27 @@
     gap: 1.5rem;
     flex-wrap: wrap;
     padding-bottom: 1.25rem;
-    border-bottom: 2px solid var(--color-paper);
+    border-bottom: 2px solid var(--d-text);
 }
 .ts-dash-eyebrow {
     display: block;
-    color: var(--color-signal);
+    color: var(--d-signal);
     margin-bottom: 0.6rem;
 }
 .ts-dash-title {
     font-size: clamp(1.9rem, 4vw, 3rem);
-    color: var(--color-paper);
+    color: var(--d-text);
     line-height: 0.92;
 }
 .ts-dash-head-meta {
-    color: var(--color-ash-dim);
+    color: var(--d-faint);
 }
 
 .ts-dash-error {
     margin-top: 1rem;
-    border-left: 2px solid #ff6a58;
+    border-left: 2px solid var(--d-error);
     padding: 0.65rem 0 0.65rem 0.85rem;
-    color: #ff6a58;
+    color: var(--d-error);
     font-family: var(--font-mono);
     font-size: 0.75rem;
     line-height: 1.55;
@@ -298,7 +321,7 @@
 
 .ts-dash-empty {
     padding: 3rem 0;
-    color: var(--color-ash-dim);
+    color: var(--d-faint);
     font-family: var(--font-mono);
     font-size: 0.78rem;
     letter-spacing: 0.1em;
@@ -313,18 +336,18 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1px;
     margin-top: 1.75rem;
-    background: rgba(255, 255, 255, 0.16);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: var(--d-line);
+    border: 1px solid var(--d-line);
 }
 .ts-stat {
     display: flex;
     flex-direction: column;
     gap: 0.9rem;
     padding: clamp(1.1rem, 2vw, 1.6rem);
-    background: var(--color-ink);
+    background: var(--d-surface);
 }
 .ts-stat-label {
-    color: var(--color-ash-dim);
+    color: var(--d-faint);
 }
 .ts-stat-value {
     font-family: var(--font-display);
@@ -333,16 +356,16 @@
     font-size: clamp(2.2rem, 5vw, 3.4rem);
     line-height: 0.86;
     letter-spacing: -0.03em;
-    color: var(--color-paper);
+    color: var(--d-text);
 }
 /* NEW is the one red count. Red means "nobody has dealt with this yet";
    spending it on all four tiles would make it decoration. */
 .ts-stat[data-tone="signal"] .ts-stat-value {
-    color: var(--color-signal);
+    color: var(--d-signal);
 }
 .ts-stat.is-loading .ts-stat-value,
 .ts-stat.is-loading .ts-stat-label {
-    background: rgba(255, 255, 255, 0.07);
+    background: var(--d-select);
     color: transparent;
 }
 
@@ -356,18 +379,18 @@
     justify-content: space-between;
     gap: 1rem;
     padding-bottom: 0.75rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-    color: var(--color-ash-dim);
+    border-bottom: 1px solid var(--d-line);
+    color: var(--d-faint);
 }
 .ts-dash-more {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    color: var(--color-ash-dim);
+    color: var(--d-faint);
     transition: color 160ms linear;
 }
 .ts-dash-more:hover {
-    color: var(--color-signal);
+    color: var(--d-signal);
 }
 
 .ts-dash-ledger-row {
@@ -376,7 +399,7 @@
     justify-content: space-between;
     gap: 1rem;
     padding: 0.85rem 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid var(--d-line);
 }
 .ts-dash-ledger-key {
     display: flex;
@@ -386,13 +409,13 @@
 }
 .ts-dash-ledger-name {
     font-size: 0.95rem;
-    color: var(--color-paper);
+    color: var(--d-text);
 }
 .ts-dash-ledger-val {
     font-family: var(--font-display);
     font-weight: 700;
     font-size: 1.15rem;
-    color: var(--color-paper);
+    color: var(--d-text);
 }
 
 .ts-dash-recent {
@@ -404,31 +427,31 @@
     align-items: center;
     gap: 1rem;
     padding: 0.9rem 0.5rem 0.9rem 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid var(--d-line);
     transition:
         background-color 160ms linear,
         padding-left 180ms var(--ease-out-expo);
 }
 .ts-dash-recent-row:hover {
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--d-hover);
     padding-left: 0.6rem;
 }
 .ts-dash-recent-name {
     font-weight: 600;
-    color: var(--color-paper);
+    color: var(--d-text);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 .ts-dash-recent-purpose {
-    color: var(--color-ash-dim);
+    color: var(--d-faint);
     font-size: 0.9rem;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 .ts-dash-recent-when {
-    color: #5c5c5c;
+    color: var(--d-faint);
     white-space: nowrap;
 }
 
@@ -449,21 +472,21 @@
 /* Fill, not hue, separates the three non-urgent states — so the list reads at
    a glance and red keeps meaning exactly one thing. */
 .ts-pill[data-status="new"] {
-    color: var(--color-paper);
-    background: var(--color-signal);
-    border-color: var(--color-signal);
+    color: #ffffff;
+    background: var(--d-signal);
+    border-color: var(--d-signal);
 }
 .ts-pill[data-status="contacted"] {
-    color: var(--color-paper);
+    color: var(--d-accent);
     background: transparent;
 }
 .ts-pill[data-status="in-progress"] {
-    color: var(--color-ink);
-    background: var(--color-paper);
-    border-color: var(--color-paper);
+    color: #ffffff;
+    background: var(--d-accent);
+    border-color: var(--d-accent);
 }
 .ts-pill[data-status="closed"] {
-    color: #6f6f6f;
+    color: var(--d-faint);
     background: transparent;
 }
 
@@ -482,16 +505,16 @@
     align-items: center;
     flex: 1 1 20rem;
     min-width: 0;
-    border: 1px solid rgba(255, 255, 255, 0.26);
+    border: 1px solid var(--d-line-strong);
     transition: border-color 160ms linear;
 }
 .ts-inq-search:focus-within {
-    border-color: var(--color-signal);
+    border-color: var(--d-signal);
 }
 .ts-inq-search-icon {
     flex-shrink: 0;
     margin-left: 0.85rem;
-    color: var(--color-ash-dim);
+    color: var(--d-faint);
 }
 .ts-inq-search-input {
     flex: 1;
@@ -500,12 +523,12 @@
     background: transparent;
     border: 0;
     outline: none;
-    color: var(--color-paper);
+    color: var(--d-text);
     font-family: var(--font-sans);
     font-size: 0.9rem;
 }
 .ts-inq-search-input::placeholder {
-    color: #5c5c5c;
+    color: var(--d-faint);
 }
 /* The UA's own search affordance duplicates the clear button below it. */
 .ts-inq-search-input::-webkit-search-cancel-button {
@@ -518,25 +541,25 @@
     padding: 0.5rem 0.7rem;
     background: transparent;
     border: 0;
-    color: var(--color-ash-dim);
+    color: var(--d-faint);
     cursor: pointer;
     transition: color 160ms linear;
 }
 .ts-inq-search-clear:hover {
-    color: var(--color-signal);
+    color: var(--d-signal);
 }
 
 .ts-seg {
     display: flex;
     flex-wrap: wrap;
-    border: 1px solid rgba(255, 255, 255, 0.26);
+    border: 1px solid var(--d-line-strong);
 }
 .ts-seg-btn {
     padding: 0.62rem 0.85rem;
     background: transparent;
     border: 0;
-    border-right: 1px solid rgba(255, 255, 255, 0.16);
-    color: var(--color-ash-dim);
+    border-right: 1px solid var(--d-line);
+    color: var(--d-faint);
     font-family: var(--font-mono);
     font-size: 0.62rem;
     letter-spacing: 0.13em;
@@ -551,12 +574,12 @@
     border-right: 0;
 }
 .ts-seg-btn:hover {
-    color: var(--color-paper);
-    background: rgba(255, 255, 255, 0.06);
+    color: var(--d-text);
+    background: var(--d-hover);
 }
 .ts-seg-btn.is-active {
-    color: var(--color-paper);
-    background: var(--color-signal);
+    color: #ffffff;
+    background: var(--d-accent);
 }
 
 /* ── inquiries: list + detail ──────────────────────────────────────────── */
@@ -585,7 +608,7 @@
 
 .ts-inq-list {
     display: block;
-    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    border-top: 1px solid var(--d-line);
 }
 
 .ts-inq-row {
@@ -598,11 +621,11 @@
     text-align: left;
     background: transparent;
     border: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid var(--d-line);
     cursor: pointer;
     transition: background-color 160ms linear;
 }
-/* A red leading edge marks the selected row — the same device as the sidebar's
+/* A blue leading edge marks the selected row — the same device as the sidebar's
    active link, so "where am I" reads the same way in both places. */
 .ts-inq-row::before {
     content: "";
@@ -610,16 +633,16 @@
     inset-block: 0;
     left: 0;
     width: 3px;
-    background: var(--color-signal);
+    background: var(--d-accent);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 160ms var(--ease-out-expo);
 }
 .ts-inq-row:hover {
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--d-hover);
 }
 .ts-inq-row.is-selected {
-    background: rgba(255, 255, 255, 0.07);
+    background: var(--d-select);
 }
 .ts-inq-row.is-selected::before {
     transform: scaleX(1);
@@ -636,19 +659,19 @@
     font-stretch: 104%;
     font-weight: 700;
     font-size: 1.02rem;
-    color: var(--color-paper);
+    color: var(--d-text);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 .ts-inq-row-purpose {
     font-size: 0.85rem;
-    color: var(--color-signal);
+    color: var(--d-signal);
 }
 .ts-inq-row-preview {
     font-size: 0.88rem;
     line-height: 1.55;
-    color: var(--color-ash-dim);
+    color: var(--d-faint);
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -662,7 +685,7 @@
     margin-top: 0.2rem;
 }
 .ts-inq-row-email {
-    color: #5c5c5c;
+    color: var(--d-faint);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -670,7 +693,7 @@
     letter-spacing: 0.04em;
 }
 .ts-inq-row-when {
-    color: #5c5c5c;
+    color: var(--d-faint);
     white-space: nowrap;
 }
 
@@ -679,7 +702,7 @@
 }
 .ts-inq-skel {
     display: block;
-    background: rgba(255, 255, 255, 0.07);
+    background: var(--d-select);
     height: 0.8rem;
 }
 .ts-inq-skel-name {
@@ -704,24 +727,25 @@
     justify-content: center;
     width: 2.2rem;
     height: 2.2rem;
-    border: 1px solid rgba(255, 255, 255, 0.26);
+    border: 1px solid var(--d-line-strong);
     background: transparent;
-    color: var(--color-paper);
+    color: var(--d-text);
     cursor: pointer;
     transition:
         background-color 160ms linear,
         border-color 160ms linear;
 }
 .ts-inq-page-btn:hover:not(:disabled) {
-    background: var(--color-signal);
-    border-color: var(--color-signal);
+    color: #ffffff;
+    background: var(--d-accent);
+    border-color: var(--d-accent);
 }
 .ts-inq-page-btn:disabled {
     opacity: 0.3;
     cursor: not-allowed;
 }
 .ts-inq-page-count {
-    color: var(--color-ash-dim);
+    color: var(--d-faint);
 }
 
 /* ── detail ────────────────────────────────────────────────────────────── */
@@ -735,8 +759,8 @@
     display: flex;
     flex-direction: column;
     max-height: calc(100dvh - 3.75rem - 3rem);
-    border: 1px solid rgba(255, 255, 255, 0.26);
-    background: #0a0a0a;
+    border: 1px solid var(--d-line-strong);
+    background: var(--d-surface);
 }
 
 .ts-detail-bar {
@@ -745,11 +769,11 @@
     justify-content: space-between;
     gap: 1rem;
     padding: 0.75rem 1rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    border-bottom: 1px solid var(--d-line);
     flex-shrink: 0;
 }
 .ts-detail-ref {
-    color: var(--color-signal);
+    color: var(--d-signal);
 }
 .ts-detail-close {
     display: flex;
@@ -759,15 +783,15 @@
     height: 1.9rem;
     background: transparent;
     border: 1px solid transparent;
-    color: var(--color-ash-dim);
+    color: var(--d-faint);
     cursor: pointer;
     transition:
         color 160ms linear,
         border-color 160ms linear;
 }
 .ts-detail-close:hover {
-    color: var(--color-paper);
-    border-color: rgba(255, 255, 255, 0.26);
+    color: var(--d-text);
+    border-color: var(--d-line-strong);
 }
 
 /* The one intentional scroll container on this screen: the detail body, so
@@ -786,9 +810,9 @@
     gap: 0.7rem;
 }
 .ts-detail-legend {
-    color: var(--color-signal);
+    color: var(--d-signal);
     padding-bottom: 0.55rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    border-bottom: 1px solid var(--d-line);
 }
 .ts-detail-legend-row {
     display: flex;
@@ -796,7 +820,7 @@
     justify-content: space-between;
     gap: 1rem;
     padding-bottom: 0.55rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    border-bottom: 1px solid var(--d-line);
 }
 .ts-detail-legend-row .ts-detail-legend {
     padding-bottom: 0;
@@ -805,19 +829,19 @@
 
 .ts-detail-name {
     font-size: clamp(1.5rem, 3vw, 2.1rem);
-    color: var(--color-paper);
+    color: var(--d-text);
     line-height: 0.95;
     word-break: break-word;
 }
 .ts-detail-email {
     font-family: var(--font-mono);
     font-size: 0.82rem;
-    color: var(--color-ash-dim);
+    color: var(--d-faint);
     word-break: break-all;
     transition: color 160ms linear;
 }
 .ts-detail-email:hover {
-    color: var(--color-signal);
+    color: var(--d-signal);
 }
 
 .ts-detail-rows {
@@ -830,14 +854,14 @@
     gap: 1rem;
     align-items: baseline;
     padding: 0.5rem 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid var(--d-line);
 }
 .ts-detail-key {
-    color: #5c5c5c;
+    color: var(--d-faint);
 }
 .ts-detail-val {
     font-size: 0.92rem;
-    color: var(--color-paper);
+    color: var(--d-text);
     min-width: 0;
     word-break: break-word;
 }
@@ -847,13 +871,13 @@
     gap: 0.75rem;
     font-family: var(--font-mono);
     font-size: 0.7rem;
-    color: var(--color-ash-dim);
+    color: var(--d-faint);
 }
 .ts-detail-mail [data-state="failed"] {
-    color: var(--color-signal);
+    color: var(--d-signal);
 }
 .ts-detail-mail [data-state="sent"] {
-    color: #7bbf8a;
+    color: var(--d-ok);
 }
 
 /* pre-wrap: the visitor's own paragraphing is information, not noise. */
@@ -861,7 +885,7 @@
     white-space: pre-wrap;
     font-size: 0.95rem;
     line-height: 1.68;
-    color: #d8d8d8;
+    color: var(--d-sub);
     margin-top: 0.3rem;
 }
 
@@ -872,9 +896,9 @@
 }
 .ts-detail-status-btn {
     padding: 0.5rem 0.75rem;
-    border: 1px solid rgba(255, 255, 255, 0.26);
+    border: 1px solid var(--d-line-strong);
     background: transparent;
-    color: var(--color-ash-dim);
+    color: var(--d-faint);
     font-family: var(--font-mono);
     font-size: 0.62rem;
     letter-spacing: 0.13em;
@@ -886,13 +910,13 @@
         border-color 160ms linear;
 }
 .ts-detail-status-btn:hover:not(:disabled) {
-    color: var(--color-paper);
-    border-color: var(--color-paper);
+    color: var(--d-text);
+    border-color: var(--d-text);
 }
 .ts-detail-status-btn.is-active {
-    background: var(--color-signal);
-    border-color: var(--color-signal);
-    color: var(--color-paper);
+    background: var(--d-accent);
+    border-color: var(--d-accent);
+    color: #ffffff;
 }
 .ts-detail-status-btn:disabled {
     opacity: 0.5;
@@ -902,10 +926,10 @@
 .ts-detail-foot {
     flex-shrink: 0;
     padding: 1rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    border-top: 1px solid var(--d-line);
 }
-/* The primary action on this pane, in the site's CTA clothes: black slab,
-   red on hover, arrow that steps out. Opens Gmail compose — it is a plain
+/* The primary action on this pane, in the site's CTA clothes: brand-blue
+   slab, orange-ink on hover, arrow that steps out. Opens Gmail compose — it is a plain
    link, and no credential is involved on the browser side. */
 .ts-detail-reply {
     display: flex;
@@ -914,17 +938,17 @@
     gap: 1rem;
     width: 100%;
     padding: 0.95rem 1.1rem;
-    border: 1px solid var(--color-paper);
-    background: var(--color-paper);
-    color: var(--color-ink);
+    border: 1px solid var(--d-accent);
+    background: var(--d-accent);
+    color: #ffffff;
     transition:
         background-color 200ms linear,
-        color 200ms linear;
+        border-color 200ms linear;
 }
 .ts-detail-reply:hover {
-    background: var(--color-signal);
-    border-color: var(--color-signal);
-    color: var(--color-paper);
+    background: var(--d-signal);
+    border-color: var(--d-signal);
+    color: #ffffff;
 }
 .ts-detail-reply svg {
     transition: transform 260ms var(--ease-out-expo);
@@ -934,43 +958,131 @@
 }
 
 /* ── login ─────────────────────────────────────────────────────────────── */
+/* Two panels: a navy brand plate that says whose door this is, and a white
+   working panel with the form. Sentence-case labels at reading size rather
+   than 11px mono — this is the one screen every operator reads every day. */
 .ts-login {
     min-height: 100dvh;
     display: grid;
-    place-items: center;
-    padding: 1.5rem;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    background: var(--d-surface);
+    color: var(--d-text);
+}
+
+.ts-login-brand {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 3rem;
+    padding: clamp(2rem, 4vw, 3.5rem);
     background: var(--color-ink);
-    color: var(--color-paper);
+    color: #ffffff;
+    overflow: hidden;
 }
-.ts-login-plate {
-    width: 100%;
-    max-width: 26rem;
-    border: 1px solid rgba(255, 255, 255, 0.26);
-    padding: clamp(1.75rem, 4vw, 2.75rem);
+/* the site's hairline column grid, faint, so the plate is not a flat fill */
+.ts-login-brand::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+    background-size: calc(100% / 4) 100%;
+    pointer-events: none;
 }
-.ts-login-head {
+.ts-login-brand > * {
+    position: relative;
+}
+.ts-login-mark {
+    display: flex;
+    align-items: baseline;
+    gap: 0.15rem;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-stretch: 112%;
+    font-size: clamp(2.6rem, 5vw, 3.6rem);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+}
+.ts-login-mark i {
+    display: inline-block;
+    width: 0.2em;
+    height: 0.2em;
+    background: var(--color-orange);
+}
+.ts-login-mark-sub {
+    display: block;
+    margin-top: 0.85rem;
+    color: #ffffff;
+    letter-spacing: 0.32em;
+}
+.ts-login-pitch {
+    max-width: 24rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-stretch: 96%;
+    font-size: clamp(1.45rem, 2.4vw, 2rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+}
+.ts-login-list {
+    margin-top: 1.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+    max-width: 24rem;
+}
+.ts-login-list li {
     display: flex;
     align-items: center;
-    gap: 0.85rem;
+    gap: 0.75rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 0.98rem;
+    color: #ffffff;
+}
+.ts-login-list svg {
+    color: var(--color-orange);
+    flex-shrink: 0;
+}
+.ts-login-brand-foot {
+    color: #ffffff;
+}
+
+.ts-login-panel {
+    display: grid;
+    place-items: center;
+    padding: clamp(2rem, 5vw, 4rem) clamp(1.25rem, 5vw, 4rem);
+    background: var(--d-surface);
+}
+.ts-login-card {
+    width: 100%;
+    max-width: 25rem;
 }
 .ts-login-eyebrow {
-    color: var(--color-signal);
-    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--d-signal);
 }
-.ts-login-rule {
-    flex: 1;
-    height: 1px;
-    background: rgba(255, 255, 255, 0.26);
+.ts-login-eyebrow::before {
+    content: "";
+    width: 0.45rem;
+    height: 0.45rem;
+    background: var(--color-orange);
 }
 .ts-login-title {
-    margin-top: 1.5rem;
-    font-size: clamp(2.4rem, 8vw, 3.4rem);
-    line-height: 0.88;
-    color: var(--color-paper);
+    margin-top: 1rem;
+    font-size: clamp(2.2rem, 5vw, 3rem);
+    line-height: 0.95;
+    color: var(--d-text);
+}
+.ts-login-lead {
+    margin-top: 0.85rem;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--d-sub);
 }
 
 .ts-login-form {
-    margin-top: 2.25rem;
+    margin-top: 2rem;
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
@@ -978,65 +1090,162 @@
 .ts-login-field {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.45rem;
 }
 .ts-login-label {
-    color: var(--color-ash-dim);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--d-text);
+}
+.ts-login-control {
+    position: relative;
+    display: flex;
+    align-items: center;
 }
 .ts-login-input {
     width: 100%;
-    padding: 0.75rem 0.85rem;
-    background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.26);
-    color: var(--color-paper);
+    height: 3rem;
+    padding: 0 0.95rem;
+    background: var(--d-surface);
+    border: 1px solid var(--d-line-strong);
+    color: var(--d-text);
     font-family: var(--font-sans);
-    font-size: 0.95rem;
+    font-size: 1rem;
     outline: none;
-    transition: border-color 160ms linear;
+    transition:
+        border-color 160ms linear,
+        box-shadow 160ms linear;
+}
+.ts-login-input::placeholder {
+    color: var(--d-faint);
+}
+.ts-login-input:hover:not(:disabled) {
+    border-color: var(--d-faint);
 }
 .ts-login-input:focus {
-    border-color: var(--color-signal);
+    border-color: var(--d-accent);
+    box-shadow: 0 0 0 3px rgba(26, 115, 194, 0.18);
 }
 .ts-login-input:disabled {
-    opacity: 0.55;
+    background: var(--d-page);
+    color: var(--d-faint);
+}
+.ts-login-control .ts-login-input {
+    padding-right: 3rem;
+}
+.ts-login-reveal {
+    position: absolute;
+    right: 0.35rem;
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    background: transparent;
+    border: 0;
+    color: var(--d-faint);
+    cursor: pointer;
+    transition: color 160ms linear;
+}
+.ts-login-reveal:hover {
+    color: var(--d-text);
+}
+.ts-login-reveal:focus-visible {
+    outline: 2px solid var(--d-accent);
+    outline-offset: -2px;
 }
 .ts-login-error {
-    border-left: 2px solid #ff6a58;
-    padding: 0.5rem 0 0.5rem 0.75rem;
-    color: #ff6a58;
-    text-transform: none;
-    letter-spacing: 0.04em;
-    line-height: 1.55;
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid #f3c4c4;
+    border-left: 3px solid var(--d-error);
+    background: #fdf3f3;
+    color: var(--d-error);
+    font-size: 0.92rem;
+    line-height: 1.45;
+}
+.ts-login-error svg {
+    flex-shrink: 0;
+    margin-top: 0.1rem;
 }
 .ts-login-submit {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-top: 0.25rem;
-    padding: 0.95rem 1.1rem;
-    border: 1px solid var(--color-paper);
-    background: var(--color-paper);
-    color: var(--color-ink);
+    justify-content: center;
+    gap: 0.6rem;
+    height: 3.1rem;
+    margin-top: 0.5rem;
+    border: 1px solid var(--d-accent);
+    background: var(--d-accent);
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-stretch: 104%;
+    font-size: 1rem;
+    letter-spacing: 0.01em;
     cursor: pointer;
     transition:
         background-color 200ms linear,
-        color 200ms linear;
+        border-color 200ms linear;
+}
+.ts-login-submit svg {
+    transition: transform 260ms var(--ease-out-expo);
 }
 .ts-login-submit:hover:not(:disabled) {
-    background: var(--color-signal);
-    border-color: var(--color-signal);
-    color: var(--color-paper);
+    background: var(--d-signal);
+    border-color: var(--d-signal);
+}
+.ts-login-submit:hover:not(:disabled) svg {
+    transform: translateX(3px);
+}
+.ts-login-submit:focus-visible {
+    outline: 2px solid var(--d-accent);
+    outline-offset: 3px;
 }
 .ts-login-submit:disabled {
-    opacity: 0.6;
+    opacity: 0.7;
     cursor: progress;
 }
 .ts-login-foot {
-    margin-top: 1.75rem;
-    padding-top: 1rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.16);
-    color: #5c5c5c;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 2rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--d-line);
+    color: var(--d-faint);
+    font-size: 0.86rem;
+}
+.ts-login-foot a {
+    color: var(--d-accent);
+    margin-left: auto;
+}
+.ts-login-foot a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 860px) {
+    .ts-login {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+    }
+    .ts-login-brand {
+        gap: 1rem;
+        padding: 1.5rem 1.25rem;
+    }
+    .ts-login-mark {
+        font-size: 2.2rem;
+    }
+    .ts-login-pitch,
+    .ts-login-list,
+    .ts-login-brand-foot {
+        display: none;
+    }
+    .ts-login-panel {
+        place-items: start center;
+        padding-top: 2.5rem;
+    }
 }
 
 /* ==========================================================================
@@ -1084,7 +1293,7 @@
         width: min(17rem, 82vw);
         transform: translateX(-101%);
         transition: transform 260ms var(--ease-out-expo);
-        border-right: 1px solid rgba(255, 255, 255, 0.26);
+        border-right: 1px solid var(--d-line-strong);
     }
     .ts-dash-side.is-open {
         transform: translateX(0);
@@ -1225,19 +1434,19 @@
     font-stretch: 90%;
     font-size: 1rem;
     letter-spacing: -0.02em;
-    color: #ffffff;
+    color: var(--d-text);
 }
 .ts-bkl-when-zone {
     font-family: var(--font-mono);
     font-size: 0.6rem;
     letter-spacing: 0.14em;
-    color: var(--color-signal);
+    color: var(--d-signal);
 }
 .ts-bkl-phone {
     font-family: var(--font-mono);
     font-size: 0.76rem;
     letter-spacing: 0.02em;
-    color: #b4b4b4;
+    color: var(--d-sub);
 }
 
 /* — flat badges ————————————————————————————————————
@@ -1255,27 +1464,27 @@
     display: inline-flex;
     align-items: center;
     padding: 0.2rem 0.42rem;
-    border: 1px solid rgba(255, 255, 255, 0.22);
+    border: 1px solid var(--d-line-strong);
     font-family: var(--font-mono);
     font-size: 0.56rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     line-height: 1;
-    color: #a8a8a8;
+    color: var(--d-sub);
     white-space: nowrap;
 }
 /* Only the clock's own badge earns emphasis — it is the one that changes. */
 .ts-tag[data-tag="today"] {
-    color: var(--color-signal);
-    border-color: var(--color-signal);
+    color: var(--d-signal);
+    border-color: var(--d-signal);
 }
 .ts-tag[data-tag="upcoming"] {
-    color: #e4e4e4;
-    border-color: rgba(255, 255, 255, 0.4);
+    color: var(--d-text);
+    border-color: var(--d-line-strong);
 }
 .ts-tag[data-tag="past"] {
-    color: #6f6f6f;
-    border-color: rgba(255, 255, 255, 0.14);
+    color: var(--d-faint);
+    border-color: var(--d-line);
 }
 
 /* — detail pane ————————————————————————————————— */
@@ -1288,7 +1497,7 @@
     font-size: clamp(1.15rem, 2.4vw, 1.5rem);
     line-height: 1.12;
     letter-spacing: -0.03em;
-    color: #ffffff;
+    color: var(--d-text);
 }
 .ts-bkd-when-time {
     margin-top: 0.2rem;
@@ -1299,7 +1508,7 @@
     font-size: 0.66rem;
     font-weight: 500;
     letter-spacing: 0.14em;
-    color: var(--color-signal);
+    color: var(--d-signal);
 }
 .ts-bkd-tags {
     margin-top: 1rem;
@@ -1307,12 +1516,12 @@
 .ts-bkd-tel {
     color: inherit;
     text-decoration: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+    border-bottom: 1px solid var(--d-line-strong);
     transition: border-color 160ms ease, color 160ms ease;
 }
 .ts-bkd-tel:hover {
-    color: var(--color-signal);
-    border-color: var(--color-signal);
+    color: var(--d-signal);
+    border-color: var(--d-signal);
 }
 
 /* The inquiry row spends red on `purpose`, because on that screen the purpose
@@ -1320,5 +1529,5 @@
    under it — so the booking row borrows the row's shape and returns the
    colour. Red on this screen belongs to SCHEDULED, TODAY, and nothing else. */
 .ts-bkl-company {
-    color: #b4b4b4;
+    color: var(--d-sub);
 }

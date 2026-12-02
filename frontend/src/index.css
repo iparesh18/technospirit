@@ -49,7 +49,8 @@
     --color-on-signal: #ffffff;      /* label on an orange-ink fill, 5.2:1 */
     --color-error: #c81e1e;          /* form / validation errors only */
     --color-ash: #4a5160;            /* charcoal — body + muted copy (8.1:1) */
-    --color-ash-dim: #8c94a1;
+    --color-ash-dim: #5c6573;        /* small meta labels — darkened from #8c94a1 (3:1) to 5.9:1 */
+    --color-sub: #2f3a4a;            /* sub-text on light grounds — dark slate, 11:1 on white */
     --color-hair: #dce6f1;           /* hairline on white */
     --color-smoke: #f3f8fd;
     /* Tailwind's black/white, re-pointed. Zones flip these below (see
@@ -109,7 +110,7 @@
 [data-zone="paper"] {
     --bg: #ffffff;
     --fg: #173b63;
-    --fg-muted: #4a5160;
+    --fg-muted: #3d4656;
     --line: #dce6f1;
     --line-strong: #173b63;
     --subtle: #f3f8fd;
@@ -117,6 +118,10 @@
     --signal-text: #c2410c;
     --color-black: #173b63;
     --color-white: #ffffff;
+    /* faded-white text only ever sits on a dark fill in a paper zone */
+    --sub-strong: #ffffff;
+    --sub: #ffffff;
+    --sub-meta: #ffffff;
 }
 
 /* "ink" zones keep their name (the nav, cursor and zone probes all key off
@@ -126,7 +131,7 @@
 [data-zone="ink"] {
     --bg: #f3f8fd;
     --fg: #173b63;
-    --fg-muted: #4a5160;
+    --fg-muted: #3d4656;
     --line: rgba(23, 59, 99, 0.14);
     --line-strong: #173b63;
     --subtle: #e4eff9;
@@ -134,12 +139,16 @@
     --signal-text: #c2410c;
     --color-black: #f3f8fd;
     --color-white: #173b63;
+    /* solid, dark sub-text on ice — see "Sub-text legibility" below */
+    --sub-strong: #173b63;
+    --sub: #2f3a4a;
+    --sub-meta: #3d4656;
     color-scheme: light;
 }
 
 /* The exceptions that stay dark: the cinematic stages whose footage and
-   imagery are shot on black (/capabilities, the /lab video), and the admin
-   tool. They keep the original white-on-dark contract — only the accent
+   imagery are shot on black (/capabilities, the /lab video). (The admin tool
+   moved to the light theme on 2026-12-02 — see styles/dashboard.css.) They keep the original white-on-dark contract — only the accent
    follows the new palette, through --color-signal. Any ink zone nested inside
    them inherits the same values instead of flipping to light blue. */
 .cap-root,
@@ -148,10 +157,7 @@
 .ts-lab-section [data-zone="ink"],
 .ts-lab-handoff,
 .ts-seam,
-.ts-seam [data-zone="ink"],
-.ts-dash,
-.ts-dash [data-zone="ink"],
-.ts-login {
+.ts-seam [data-zone="ink"] {
     --bg: #000000;
     --fg: #ffffff;
     --fg-muted: #8f9db0;
@@ -162,7 +168,35 @@
     --signal-text: #fb923c;
     --color-black: #000000;
     --color-white: #ffffff;
+    --sub-strong: #ffffff;
+    --sub: #ffffff;
+    --sub-meta: #ffffff;
     color-scheme: dark;
+}
+
+/* ── Sub-text legibility (client feedback, 2026-12-02) ─────────────────────
+   Secondary copy was written as faded white — text-white/40, /55, /65. On
+   the ice-blue grounds "white" is flipped to navy, so that became navy at
+   40–65% opacity on ice: washed-out grey-blue that clients could not read.
+
+   The rule now, site-wide, in the Vercel manner: sub-text is a SOLID colour,
+   never a translucent one. Hierarchy comes from size and weight, not from
+   fading the ink.
+     · ice / light grounds → dark slate (--sub) and dark grey (--sub-meta)
+     · navy / black grounds → pure white
+   The values come from the zone blocks above, so one rule serves every
+   ground. Matched by exact class token, so `hover:text-white/70` or
+   `placeholder:text-white/40` are untouched, and suspended on :hover so the
+   hover colours (white label on an orange fill) still apply. Very low
+   opacities (/5–/20, arbitrary [0.055]) are decorative ghosts and stay. */
+:is([class~="text-white/80"], [class~="text-white/85"], [class~="text-white/88"], [class~="text-white/90"]):not(:hover) {
+    color: var(--sub-strong);
+}
+:is([class~="text-white/45"], [class~="text-white/50"], [class~="text-white/55"], [class~="text-white/60"], [class~="text-white/65"], [class~="text-white/70"], [class~="text-white/75"]):not(:hover) {
+    color: var(--sub);
+}
+:is([class~="text-white/25"], [class~="text-white/30"], [class~="text-white/35"], [class~="text-white/40"]):not(:hover) {
+    color: var(--sub-meta);
 }
 
 /* Accent text: orange-ink on the light grounds (text-safe), light orange on
@@ -1496,7 +1530,7 @@ html.ts-lab-locked body {
 }
 .ts-lab-foot-right {
     margin-left: auto;
-    color: rgba(255, 255, 255, 0.3);
+    color: #ffffff;
 }
 /* Full-bleed and hard against the bottom edge, like a film scrub. In flow
    next to the hint it started a third of the way across and looked like a
@@ -1576,7 +1610,7 @@ html.ts-lab-locked body {
     margin-top: clamp(0.9rem, 1.8vw, 1.5rem);
     max-width: 34rem;
     font-size: clamp(0.9rem, 1.05vw, 1.0625rem);
-    color: rgba(255, 255, 255, 0.62);
+    color: #ffffff;
 }
 
 /* ── INSIDE, during the orbit ──────────────────────────────────────────
@@ -1705,7 +1739,7 @@ html.ts-lab-locked body {
     grid-column: 2;
     margin-top: clamp(0.9rem, 1.8vw, 1.5rem);
     min-height: 1.2em;
-    color: rgba(255, 255, 255, 0.62);
+    color: #ffffff;
     letter-spacing: 0.12em;
 }
 

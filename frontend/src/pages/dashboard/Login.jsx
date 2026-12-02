@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
+import { AlertCircle, ArrowRight, Eye, EyeOff, Inbox, LayoutGrid, Lock, PhoneCall } from "lucide-react";
 import { useAuth } from "@/context/authContext";
 import usePageMeta from "@/hooks/usePageMeta";
 
@@ -12,8 +12,10 @@ import usePageMeta from "@/hooks/usePageMeta";
  * ADMIN_INITIAL_PASSWORD) and is bcrypt-hashed before it reaches Mongo —
  * putting a hint here would ship it to every visitor who finds the URL.
  *
- * Styled as one black plate with a red signal rule: the site's grammar, at the
- * density of a tool rather than a landing page.
+ * Two panels in the BITS light theme: a navy brand plate (whose door this is,
+ * and what is behind it) and a white working panel with the form — readable
+ * sentence-case labels, a show/hide control on the password, and the site's
+ * brand-blue primary button.
  */
 export default function Login() {
   /**
@@ -42,6 +44,7 @@ export default function Login() {
   const [values, setValues] = useState({ email: "", password: "" });
   const [error, setError] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [reveal, setReveal] = useState(false);
   const emailRef = useRef(null);
   const inFlight = useRef(false);
 
@@ -87,69 +90,112 @@ export default function Login() {
   };
 
   return (
-    <div className="ts-login" data-zone="ink">
-      <div className="ts-login-plate">
-        <div className="ts-login-head">
-          <span className="ts-label ts-login-eyebrow">BITS / INTERNAL</span>
-          <span className="ts-login-rule" aria-hidden="true" />
+    <div className="ts-login" data-zone="paper">
+      <aside className="ts-login-brand" aria-label="BITS admin">
+        <div>
+          <div className="ts-login-mark" aria-label="BITS">
+            BITS<i aria-hidden="true" />
+          </div>
+          <span className="ts-label ts-login-mark-sub">BUSINESS IT SERVICES</span>
         </div>
 
-        <h1 className="ts-display-tight ts-login-title">
-          Admin
-          <br />
-          access.
-        </h1>
+        <div>
+          <p className="ts-login-pitch">The inbox behind the site.</p>
+          <ul className="ts-login-list">
+            <li>
+              <LayoutGrid size={17} strokeWidth={1.8} aria-hidden="true" />
+              Overview of every enquiry and call
+            </li>
+            <li>
+              <Inbox size={17} strokeWidth={1.8} aria-hidden="true" />
+              Inquiries from the contact form
+            </li>
+            <li>
+              <PhoneCall size={17} strokeWidth={1.8} aria-hidden="true" />
+              Booked calls, in the client&apos;s time zone
+            </li>
+          </ul>
+        </div>
 
-        <form className="ts-login-form" onSubmit={onSubmit} noValidate>
-          <div className="ts-login-field">
-            <label htmlFor="admin-email" className="ts-label ts-login-label">
-              Email
-            </label>
-            <input
-              ref={emailRef}
-              id="admin-email"
-              name="email"
-              type="text"
-              autoComplete="username"
-              spellCheck="false"
-              autoCapitalize="none"
-              value={values.email}
-              onChange={set("email")}
-              className="ts-login-input"
-              disabled={busy}
-            />
-          </div>
+        <span className="ts-label ts-login-brand-foot">BITSNJ.COM · INTERNAL</span>
+      </aside>
 
-          <div className="ts-login-field">
-            <label htmlFor="admin-password" className="ts-label ts-login-label">
-              Password
-            </label>
-            <input
-              id="admin-password"
-              name="password"
-              type="password"
-              autoComplete="current-password"
-              value={values.password}
-              onChange={set("password")}
-              className="ts-login-input"
-              disabled={busy}
-            />
-          </div>
+      <main className="ts-login-panel">
+        <div className="ts-login-card">
+          <span className="ts-label ts-login-eyebrow">ADMIN</span>
+          <h1 className="ts-display-tight ts-login-title">Sign in</h1>
+          <p className="ts-login-lead">Use your BITS admin account to continue.</p>
 
-          {error && (
-            <p className="ts-label ts-login-error" role="alert">
-              {error}
-            </p>
-          )}
+          <form className="ts-login-form" onSubmit={onSubmit} noValidate>
+            <div className="ts-login-field">
+              <label htmlFor="admin-email" className="ts-login-label">
+                Email
+              </label>
+              <input
+                ref={emailRef}
+                id="admin-email"
+                name="email"
+                type="text"
+                inputMode="email"
+                autoComplete="username"
+                spellCheck="false"
+                autoCapitalize="none"
+                value={values.email}
+                onChange={set("email")}
+                className="ts-login-input"
+                disabled={busy}
+                aria-invalid={error ? true : undefined}
+              />
+            </div>
 
-          <button type="submit" className="ts-login-submit" disabled={busy}>
-            <span className="ts-label">{busy ? "CHECKING" : "SIGN IN"}</span>
-            <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" />
-          </button>
-        </form>
+            <div className="ts-login-field">
+              <label htmlFor="admin-password" className="ts-login-label">
+                Password
+              </label>
+              <div className="ts-login-control">
+                <input
+                  id="admin-password"
+                  name="password"
+                  type={reveal ? "text" : "password"}
+                  autoComplete="current-password"
+                  value={values.password}
+                  onChange={set("password")}
+                  className="ts-login-input"
+                  disabled={busy}
+                  aria-invalid={error ? true : undefined}
+                />
+                <button
+                  type="button"
+                  className="ts-login-reveal"
+                  onClick={() => setReveal((v) => !v)}
+                  aria-label={reveal ? "Hide password" : "Show password"}
+                  aria-pressed={reveal}
+                >
+                  {reveal ? <EyeOff size={18} strokeWidth={1.8} /> : <Eye size={18} strokeWidth={1.8} />}
+                </button>
+              </div>
+            </div>
 
-        <p className="ts-label ts-login-foot">AUTHORISED PERSONNEL ONLY</p>
-      </div>
+            {error && (
+              <p className="ts-login-error" role="alert">
+                <AlertCircle size={16} strokeWidth={2} aria-hidden="true" />
+                <span>{error}</span>
+              </p>
+            )}
+
+            <button type="submit" className="ts-login-submit" disabled={busy}>
+              <span>{busy ? "Signing in…" : "Sign in"}</span>
+              {!busy && <ArrowRight size={18} strokeWidth={2} aria-hidden="true" />}
+            </button>
+          </form>
+
+          <p className="ts-login-foot">
+            <Lock size={14} strokeWidth={1.8} aria-hidden="true" />
+            Authorised personnel only.
+            <a href="/">Back to site</a>
+          </p>
+        </div>
+      </main>
     </div>
   );
 }

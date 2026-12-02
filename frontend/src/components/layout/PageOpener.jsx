@@ -144,7 +144,7 @@ export default function PageOpener({
                       ink ? "border-white/12" : "border-hair",
                     )}
                   >
-                    <span className="ts-label opacity-70">{item}</span>
+                    <span className="ts-label text-[var(--fg)]">{item}</span>
                   </li>
                 ))}
               </ul>

@@ -141,7 +141,7 @@ function Act({ act, mobile = false }) {
                   {line}
                 </p>
               ))}
-              <p className={`ts-body mt-5 max-w-md text-sm ${ink ? "text-white/45" : "text-ash"}`}>
+              <p className={`ts-body mt-5 max-w-md text-[0.95rem] leading-relaxed ${ink ? "text-white/55" : "text-ash"}`}>
                 {act.note}
               </p>
             </div>
